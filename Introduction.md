@@ -19,7 +19,7 @@ Our cameras have been designed to work under the toughest conditions:
 
 - [Newtec](http://newtec.com) use our cameras 24 hours a day and 365 days per year to grade vegetables at a rate of 40 tons per hour. Check out this [video](https://www.youtube.com/watch?v=OSEC_bq9KjI) and product [page](https://www.newtec.com/machines/optical-sorting-machines/potatoes).
 - They are also used to grade fish at high seas
-- Or to do some basic science with our hyperspectral sensors, Check out [This](https://www.linkedin.com/pulse/finding-eatable-jelly-beans-using-hyperspectral-friday-j%C3%B8rgensen?trk=prof-post) or  [this](https://www.linkedin.com/pulse/possible-see-through-cola-bjarke-j%C3%B8rgensen?trk=prof-post)  article for some examples.
+- Or to do some basic science with our hyperspectral sensors, Check out [this](https://www.linkedin.com/pulse/finding-eatable-jelly-beans-using-hyperspectral-friday-j%C3%B8rgensen?trk=prof-post) or [this](https://www.linkedin.com/pulse/possible-see-through-cola-bjarke-j%C3%B8rgensen?trk=prof-post) articles for some examples.
 
 ## Complete Open Source
 
