@@ -138,7 +138,7 @@ See [Image Size Tab](GWT#image-size-tab) for more information.
 ### Binning
 
 The cameras also allow the user to perform Binning, which can be though as a sort of downscaling.
-When binning is activated a certain number of pixels will be added together (note that they are added and not averaged). It is possible to select binning in both horizontal and vertical directions.
+When binning is activated a certain number of pixels will be added together (note that they are by default added and not averaged). It is possible to select binning in both horizontal and vertical directions.
 
 Note that cropping and line skipping both produce smaller images while increasing the framerate (since less data needs to be read out of the sensor). Binning in the other hand will produce smaller images but won't improve the framerate (since all the data still needs to be read out of the sensor in order for it to be added together).
 The advantage of binning is that since the pixels are added and not averaged it will increase the "light level" (pixel intensity). Therefore it can be useful in situations where the light level is low.
