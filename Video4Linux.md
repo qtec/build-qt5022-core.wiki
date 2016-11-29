@@ -66,9 +66,9 @@ a. disable the application that is currently capturing
 b. set the wrapper so it does not try to reset controls 
 -->
 
-# Getting an image <a name="capture"></a>
+# Capture an image <a name="capture"></a>
 
-# setting control properties <a name="getsetctrl"></a>
+# Get and set controls <a name="getsetctrl"></a>
 
-# streaming video <a name="streaming"></a>
+# Streaming video <a name="streaming"></a>
 
