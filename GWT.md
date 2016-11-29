@@ -25,7 +25,7 @@ The following page will load:
 
 ## Interface Overview
 
-The camera interface is divided into tabs which group certain functions together.
+The camera interface is divided into tabs/pages which group certain functions together.
 
 ![Interface Overview](img/Interface%20overview.png)
 Camera Interface Overview: highlighting the different areas of the interface
@@ -42,9 +42,9 @@ General information about the camera is displayed on the right side of the heade
 
 Lastly, on the right side of the menu bar there is a box for the selection of the video device to be used (relevant for cameras with multiple image sensors).
 
-### Tabs
+### Tabs/Pages
 
-Most of the tabs available have a similar layout:
+Most of the tabs/pages available have a similar layout:
 - An image viewer area to the left: showing a live stream from the camera
 - And a control panel to the right: where different camera settings can be adjusted (the available controls depend on the chosen tab)
 
@@ -118,6 +118,8 @@ The cameras support a variety of pixel formats for outputting the images (differ
  - UYVY and YUYV 4:2:2
  - HSV color space formats: Hue, Saturation, Value (8 bit per channel) instead of RGB (very useful for image processing)
 
+The pixel format can be easily changed through the [Camera Settings Page](GWT#camera-settings-tab)
+
 ## Image Cropping
 
 Smaller images allow for a higher output framerate (as well as reducing the load on image processing applications).
@@ -125,16 +127,70 @@ Smaller images allow for a higher output framerate (as well as reducing the load
 Therefore it is possible to select a smaller area of the sensor from which the images should be produced, this is referred to as cropping.
 With Qtec cameras the user is able to select multiple cropping areas to compose the image: up to eight regions with the same width but varying height.
 
-See the chapter on the [Image Size Tab](GWT#image-size-tab) for more information.
+See [Image Size Tab](GWT#image-size-tab) for more information.
 
 ### Line skipping
 
-Moreover it is also possible to periodically skip a certain number of image lines: read one line and then skip 1, 2, 3, ... lines.
+It is also possible to periodically skip a certain number of image lines: read one line and then skip 1, 2, 3, ... lines.
+
+See [Image Size Tab](GWT#image-size-tab) for more information.
 
 ### Binning
 
-# Tabs
+The cameras also allow the user to perform Binning, which can be though as a sort of downscaling.
+When binning is activated a certain number of pixels will be added together (note that they are added and not averaged). It is possible to select binning in both horizontal and vertical directions.
+
+Note that cropping and line skipping both produce smaller images while increasing the framerate (since less data needs to be read out of the sensor). Binning in the other hand will produce smaller images but won't improve the framerate (since all the data still needs to be read out of the sensor in order for it to be added together).
+The advantage of binning is that since the pixels are added and not averaged it will increase the "light level" (pixel intensity). Therefore it can be useful in situations where the light level is low.
+
+If the resulting pixel intensity after binning is too high (and causes saturation) it is possible to use the "output scaler" which will lower the intensity of the input pixels by multiplying the pixel intensities by a specified value.
+
+Binning can currently only be performed by interacting directly with the relevant Video4Linux controls:
+- Horizontal Binning: how many pixels should be binned together in the horizontal direction
+- Vertical Binning: how many pixels should be binned together in the vertical direction
+- Output Scaler: multiply each input pixel intensity by a value (in order to avoid saturation)
+ - Range: from 0 to 32767, where 16384=1x (so 8192=0.5x and 32767=2x)
+
+Note that in order for the binning to be accepted the image size must be first properly set using "Frame Width" and "Frame Height" through the Video4Linux interface.
+
+Note that cropping values are affected by binning. Therefore when setting binning it is necessary to start with a full image (whole sensor, no cropping), adjust the binning and then perform cropping as the last step
+
+See [V4L Parameters Tab](GWT#v4l-parameters-tab) for more information on interacting directly with Video4Linux controls
+
+### Example
+
+Setting binning to 3x2:
+- Make sure the Binning controls are set to their defaults (no binning)
+ - Go to [Video4Linux Parameters Tab](GWT#v4l-parameters-tab)
+     - set Horizontal Binning to 1
+     - set Vertical Binning to 1
+     - set Output Scaler to 16384 (1x multiplier)
+- Make sure the image covers the whole sensor
+ - Go to [Image Size Tab](GWT#image-size-tab)
+     - click on the "Full sensor size" button
+- Adjust the image size so that it fits with the desired binning
+ - Go to [Video4Linux Parameters Tab](GWT#v4l-parameters-tab)
+     - divide Frame Width by the desired horizontal binning
+         - In this case the value was 1024 and my desired horizontal binning is 3. So I set it to 1024/3 = 341
+     - divide Frame Height by the desired vertical binning
+         - In this case the value was 1024 and my desired vertical binning is 2. So I set it to 1024/2 = 512
+     - set Horizontal Binning to 3 (or otherwise desired value)
+     - set Vertical Binning to 2 (or otherwise desired value)
+     - set Output Scaler to 16384/(horizontal_binning*vertical_binning) = 16384/(3*2) = 2731
+         - this ensures that the pixels have in fact been averaged (we have divided their intensities by 6) so there should be no saturation (unless saturation was present in the original image)
+         - now the Output Scaler can be adjusted in order to result in the desired pixel intensity (higher values = brigther images)
+- Now the cropping can be adjusted in [Image Size Tab](GWT#image-size-tab) if desired
+
+#### TODO
+
+add images
+
+# Camera Interface Tabs/Pages
+
+Overview of the different available pages and their functions
 
 ## Camera Settings Tab
 
 ## Image Size Tab
+
+## V4L Parameters Tab
