@@ -18,6 +18,7 @@ For the QTec cameras, we support the v4l2 API. Thus, the features of the camera 
 * [Capture an image] (#capture)
 * [Get and set controls] (#getsetctrl)
 * [Streaming video] (#streaming)
+* [Conclusion] (#conclusion)
 
 For now we will only talk about using v4l2 in Python. If you wish to see how to add v4l2 to a C application, please check out the tutorial on [GCC][gcclink]
 
@@ -48,7 +49,7 @@ from v4l2wrapper import create_device_wrapper
 create_device_wrapper is the function that will generate the wrapper for us. All we have to do is:
 
 ```Python3
-wrapper = create_device_wrapper()
+w = create_device_wrapper()
 ```
 <!---
 There are optional keyword arguments that can be used to control the behavior of the wrapper:
@@ -74,19 +75,39 @@ Capturing an image is as simple as doing the following:
 ```Python3
 img = wrapper.capture()
 ```
-The returned image is an [numpy.ndarray][ndarrayref], which can be used in ScyPy and OpenCV-Python, so if we want to capture an image and present it we can do this:
+The returned image is an [numpy.ndarray][ndarrayref], which can be used in ScyPy and OpenCV-Python, so if we want to capture an image and present it we can do this using e.g. the PIL library:
 
 ```Python3
+from PIL import Image
+from v4l2wrapper import create_device_wrapper
 
+w = create_device_wrapper()
+npimg = w.capture()
+#this is format specific, you may need to change 'RGB' to e.g. 'BGR'
+pilimg = Image.fromarray(npimg, 'RGB')
+pilimg.show()
 ```
 
 # Get and set controls <a name="getsetctrl"></a>
 
 Controls can be set and changed in the application by using the 'get_ctrl' and 'set_ctrl' functions. The wrapper knows the type of the control and will try to convert the input to the correct type if possible. if you type:
+```Python3
+w.get_ctrl
 ```
-wrapper.get_ctrl
-```
-and hit 'tab' in the python (or ipython) terminal, you will get a complete list of all controls for which you can get the current values of. the same holds for 'set_ctrl'. Alternatively, if you wish to get an entire list of all available controls, 
+and hit 'tab' in the python (or ipython) terminal, you will get a complete list of all controls for which you can get the current values of. the same holds for 'set_ctrl'. Alternatively, if you wish to get an entire list of all available controls, you can do:
+
+'''Python3
+w.pprint_ctrls()
+'''
+
+This will give you an entire list of the controls, their type, minimum, maximum and default values.
 
 # Streaming video <a name="streaming"></a>
+As we saw before, we can capture images from the device via the `capture()` function. Video is a similar task as it is nothing more than capturing a series of images in succession at a certain rate. However, the capture function is not as efficient at performing such a task, since it is slow, due to a) having to calculate formatting information per capture and b) requiring to perform additional copies in order to retrieve the image from the device. The v4l2 API takes care of this by providing a streaming capability for video capture. Below is a simple python3 script that performs capture and presentation using opencv to output the image to the screen:
 
+```python3
+
+```
+
+
+# Conclusion <a name="conclusion"></a>
