@@ -9,9 +9,9 @@ Reference link definition
 
 Video4Linux, v4l in short, is an API and a set of drivers implementing it, for real time capture of video in Linux. There are multiple USB devices, webcam and TV tuners supporting this API, thus making it easier for software developers to add video support to their applications. Currently, the supported version of v4l is version 2, or v4l2. For additional information you can check the [official site][officialsite] as well as the [Linux Media Subsystem Documentation][apidoc]
 
-# Overview of chapter
+# Section Overview
 
-For the QTec cameras, we support the v4l2 API. Thus, the features of the camera can be controlled via your applications. Not only do we support the c API, but we also provide a Python3 binding of the API, as well as the v4l2wrapper, a library that provides a simplified interface for handling all the features of the camera. In this tutorial we will go over the following:
+For the Qtechnology cameras, we support the v4l2 API. Thus, the features of the camera can be controlled via your applications. Not only do we support the C API, but we also provide a Python3 binding of the API, as well as the v4l2wrapper, a library that provides a simplified interface for handling all the features of the camera. In this tutorial we will go over the following:
 
 * [Installation] (#installation)
 * [Adding the wrapper to a Python3 script] (#addingchap)
@@ -31,7 +31,7 @@ apt-get update
 apt-get install python3-v4l2wrapper
 ```
 
-This will install the v4l2 bindings and the v4l2 wrapper. If you just want the bindings just run
+This will install the v4l2 bindings and the v4l2 wrapper. If you just want the bindings just run:
 ```bash
 apt-get update
 apt-get install python3-v4l2
