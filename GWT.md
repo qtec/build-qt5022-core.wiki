@@ -192,6 +192,36 @@ Overview of the different available pages and their functions
 
 ## Camera Settings Tab
 
+The default tab is called Camera Settings and it is meant to handle most of the basic camera functions.
+It is made of an [Image Viewer](GWT#image-viewer-area) and a control area.
+
+### Control Area
+
+The controls present in the control area of the Camera Settings Tab are the ones related to basic camera functionality:
+- [Pixel Mode](GWT#pixel-formats): the format of the output images.
+ - Note that independent of the pixel format the images are always rendered as 24bit RGB (converted to JPEG) in the live image viewer
+- Sensor bit mode: 10 or 12 bits
+- Image Size: shows the current image size
+ - Contains a shortcut button to the [Image Size Tab](GWT#image-size-tab) where is possible to adjust the desired cropping area inside the sensor
+- Frame rate: in frames per second (limited by the image size)
+- Exposure time: in micro seconds (limited by the frame rate)
+- Analog gain: the CMOS sensor allows for adding an analog gain to the images
+- Image flipping: allows for flipping the image horizontally/vertically (built-in CMOS sensor functionality)
+- Color Settings: shortcut button to the [Color Calibration Tab](GWT#color-calibration-tab) where white balance can be done
+- Trigger and Flash sub-panel: allows for adjusting the trigger and output flash signal functionality
+ -Trigger functionality: governs the frame generation
+     - Trigger Mode
+         - Self timed: will produce frames based on the selected frame rate and exposure time
+         - External trigger: produce frames based on the input trigger signal and selected exposure time
+         - External exposure: produce frames based on the input trigger signal using the signal duration to govern exposure time
+         - Idle: don’t produce images
+     - Invert Trigger Polarity
+     - External trigger delay: delays the frame generation by a desired number of micro seconds (when using one of the external trigger modes)
+     - Manual trigger button: causes the sensor to produce a frame
+ - Output Flash signal functionality: the camera generates an output flash signal when it generates a frame. This is normally used for driving a light system
+     - Invert Flash polarity
+     - Disable Flash
+
 ## Image Size Tab
 
 ## V4L Parameters Tab
