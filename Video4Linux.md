@@ -26,13 +26,13 @@ For now we will only talk about using v4l2 in Python. If you wish to see how to 
 # Installation<a name="installation"></a>
 
 On the command line run:
-```Bash
+```bash
 apt-get update
 apt-get install python3-v4l2wrapper
 ```
 
 This will install the v4l2 bindings and the v4l2 wrapper. If you just want the bindings just run
-```Bash
+```bash
 apt-get update
 apt-get install python3-v4l2
 ```
@@ -41,14 +41,14 @@ apt-get install python3-v4l2
 
 Adding the bindings and wrapper is as simple as:
 
-```Python3
+```Python
 import v4l2
 from v4l2wrapper import create_device_wrapper
 ```
 
 create_device_wrapper is the function that will generate the wrapper for us. All we have to do is:
 
-```Python3
+```Python
 w = create_device_wrapper()
 ```
 <!---
@@ -57,7 +57,7 @@ There are optional keyword arguments that can be used to control the behavior of
 * reset: You can make the controls be reset on wrapper creation to the device defaults by adding the keyword reset=True
 * logging_level
 * v4l2_presets: If you wish to have certain control values to be set when the wrapper is created you can pass a dict with control name/value pairs. For example:
-```Python3
+```Python
 ```
 
 When creating the wrapper you may get some warnings like:
@@ -72,12 +72,12 @@ b. set the wrapper so it does not try to reset controls
 
 Capturing an image is as simple as doing the following:
 
-```Python3
+```Python
 img = wrapper.capture()
 ```
 The returned image is an [numpy.ndarray][ndarrayref], which can be used in ScyPy and OpenCV-Python, so if we want to capture an image and present it we can do this using e.g. the PIL library:
 
-```Python3
+```Python
 from PIL import Image
 from v4l2wrapper import create_device_wrapper
 
@@ -91,12 +91,12 @@ pilimg.show()
 # Get and set controls <a name="getsetctrl"></a>
 
 Controls can be set and changed in the application by using the 'get_ctrl' and 'set_ctrl' functions. The wrapper knows the type of the control and will try to convert the input to the correct type if possible. if you type:
-```Python3
+```Python
 w.get_ctrl
 ```
 and hit 'tab' in the python (or ipython) terminal, you will get a complete list of all controls for which you can get the current values of. the same holds for 'set_ctrl'. Alternatively, if you wish to get an entire list of all available controls, you can do:
 
-'''Python3
+'''Python
 w.pprint_ctrls()
 '''
 
