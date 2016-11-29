@@ -14,7 +14,7 @@ To start using your camera all you need is:
 
 Watch this video:
 
-[![Setup](https://img.youtube.com/vi/hSakS4cb4Mw/0.jpg)](https://www.youtube.com/watch?v=hSakS4cb4Mw)
+[![Setup](https://img.youtube.com/vi/Ukknwh3tPIk/0.jpg)](https://www.youtube.com/watch?v=Ukknwh3tPIk)
 
 ### Connecting the bootable media
 
