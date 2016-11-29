@@ -1,6 +1,6 @@
 # Introduction
 
-Qtechnology provides are a Modular Industrial cameras with a complete Open Source stack. 
+Qtechnology provides Modular Industrial cameras with a complete Open Source stack. 
 
 ## Modular
 
