@@ -161,7 +161,7 @@ See [V4L Parameters Tab](GWT#v4l-parameters-tab) for more information on interac
 
 Setting binning to 3x2:
 - Make sure the Binning controls are set to their defaults (no binning)
- - Go to [Video4Linux Parameters Tab](GWT#v4l-parameters-tab)
+ - Go to [V4L Parameters Tab](GWT#v4l-parameters-tab)
      - set Horizontal Binning to 1
      - set Vertical Binning to 1
      - set Output Scaler to 16384 (1x multiplier)
@@ -169,16 +169,17 @@ Setting binning to 3x2:
  - Go to [Image Size Tab](GWT#image-size-tab)
      - click on the "Full sensor size" button
 - Adjust the image size so that it fits with the desired binning
- - Go to [Video4Linux Parameters Tab](GWT#v4l-parameters-tab)
+ - Go to [V4L Parameters Tab](GWT#v4l-parameters-tab)
      - divide Frame Width by the desired horizontal binning
          - In this case the value was 1024 and my desired horizontal binning is 3. So I set it to 1024/3 = 341
      - divide Frame Height by the desired vertical binning
          - In this case the value was 1024 and my desired vertical binning is 2. So I set it to 1024/2 = 512
      - set Horizontal Binning to 3 (or otherwise desired value)
      - set Vertical Binning to 2 (or otherwise desired value)
-     - set Output Scaler to 16384/(horizontal_binning*vertical_binning) = 16384/(3*2) = 2731
+     - set Output Scaler to 16384/(horizontal_binning x vertical_binning) = 16384/(3 x 2) = 2731
          - this ensures that the pixels have in fact been averaged (we have divided their intensities by 6) so there should be no saturation (unless saturation was present in the original image)
          - now the Output Scaler can be adjusted in order to result in the desired pixel intensity (higher values = brigther images)
+             - in case case I have set it up to 4800
 - Now the cropping can be adjusted in [Image Size Tab](GWT#image-size-tab) if desired
 
 #### TODO
