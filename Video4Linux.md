@@ -105,7 +105,7 @@ This will give you an entire list of the controls, their type, minimum, maximum 
 # Streaming video <a name="streaming"></a>
 As we saw before, we can capture images from the device via the `capture()` function. Video is a similar task as it is nothing more than capturing a series of images in succession at a certain rate. However, the capture function is not as efficient at performing such a task, since it is slow, due to a) having to calculate formatting information per capture and b) requiring to perform additional copies in order to retrieve the image from the device. The v4l2 API takes care of this by providing a streaming capability for video capture. Below is a simple python3 script that performs capture and presentation using opencv to output the image to the screen:
 
-```python3
+```Python
 import v4l2, cv2
 from v4l2wrapper import create_device_wrapper
 
