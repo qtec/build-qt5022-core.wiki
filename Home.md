@@ -1,9 +1,6 @@
 Hi!
 
-This is a collection of tutorials that will show you how start using a Qtechnology camera. It is written in a very practical way.
-
-All you need is a Qtechnology Camera and a bootable media (CFAST, USB stick...) with our Linux Distribution. 
-
+This is a collection of tutorials that will show you how start using a Qtechnology.
 
 ## Table of contents
 
