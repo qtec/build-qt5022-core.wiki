@@ -15,7 +15,9 @@ To start using your camera all you need is:
 
 1.  Remove any USB pendrive
 1.  Unscrew the CFAST cover
+![Unscrew](img/CFAST1.JPG)
 1.  Connect the CFAST (verify the orientation)
+![Connect](img/CFAST2.JPG)
 1.  Screw the cover back again
 
 ### USB pendrive
