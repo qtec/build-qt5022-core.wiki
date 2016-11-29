@@ -1,4 +1,4 @@
-= Setup 
+# Setup
 
 To start using your camera all you need is:
 
@@ -9,21 +9,44 @@ To start using your camera all you need is:
 * Mini Display Port to HDMI/DVI connector ... (must be an **active** converter, please contact us for a list of tested converters).
 * Ethernet cable (for remote use)
 
-== Connecting the bootable media
+### Connecting the bootable media
 
-=== CFAST
+### CFAST
 
-1.  Remove any USB media
+1.  Remove any USB pendrive
 1.  Unscrew the CFAST cover
 1.  Connect the CFAST (verify the orientation)
 1.  Screw the cover back again
 
-=== USB stick
+### USB pendrive
 
 1. Remove any CFAST media
 1. Connect the USB to any of the USB connectors
 
-> Pleas note that the perfomance of the USB stick is very limited compared to the CFAST
+> Please note that the performance of the USB stick is very limited compared to the CFAST
+
+
+## Local use
+
+1. Connect a USB keyboard and mouse to the camera. If there are not enough USB connections free, a USB hub might be used. Please connect the **slowest** devices to the hub (keyboard, mouse). For a list of tested USB hubs please contact us.
+1. Connect the Mini Diplay port converter to the camera then connect the sreen to the converter
+1. Connect the power supply on the right (PWR) socket.
+
+> Please note that the screen must be connected to the camera **before** the camera is powered. 
+
+## Remote use  (with Internet access)
+
+1. Connect an Ethernet cable with access to the Internet to ETH-A 
+1. Connect the power supply on the right (PWR) socket.
+1. The camera with obtain an IP via dhcp
+
+> Please note that the Ethernet cable must be connected to the camera **before** the camera is powered. Once the camera has booted you can obtain the camera IP running the command ifconfig
+
+## Remote use  (with local access)
+
+1. Connect an Ethernet cable with access to the Internet to ETH-B
+1. Connect the power supply on the right (PWR) socket.
+1. The camera can be accessed on the IP 10.100.10.100
 
 
 
