@@ -37,8 +37,8 @@ Watch this video:
 
 ## Local use
 
-1. Connect a USB keyboard and mouse to the camera. If there are not enough USB connections free, a USB hub might be used. Please connect the **slowest** devices to the hub (keyboard, mouse). For a list of tested USB hubs please contact us.
-1. Connect the Mini Diplay port converter to the camera then connect the sreen to the converter
+1. Connect a USB keyboard and mouse to the camera. If there are not enough free USB connections, a USB hub might be used. Please connect the **slowest** devices to the hub (keyboard, mouse). For a list of tested USB hubs please contact us.
+1. Connect the Mini DisplayPort converter to the camera then connect the screen to the converter.
 1. Connect the power supply on the right (PWR) socket.
 1. Wait for the green LED on the IO side to blink (heartbeat)
 ![Ready](img/ready.JPG)
@@ -48,7 +48,7 @@ Watch this video:
 
 1. Connect an Ethernet cable with access to the Internet to ETH-A 
 1. Connect the power supply on the right (PWR) socket.
-1. The camera with obtain an IP via dhcp
+1. The camera with obtain an IP via DHCP
 
 > Please note that the Ethernet cable must be connected to the camera **before** the camera is powered. Once the camera has booted you can obtain the camera IP running the command ifconfig
 
