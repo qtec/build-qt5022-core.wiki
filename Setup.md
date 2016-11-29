@@ -33,7 +33,8 @@ To start using your camera all you need is:
 1. Connect a USB keyboard and mouse to the camera. If there are not enough USB connections free, a USB hub might be used. Please connect the **slowest** devices to the hub (keyboard, mouse). For a list of tested USB hubs please contact us.
 1. Connect the Mini Diplay port converter to the camera then connect the sreen to the converter
 1. Connect the power supply on the right (PWR) socket.
-
+1. Wait for the green LED on the IO side to blink (heartbeat)
+![Ready](img/ready.JPG)
 > Please note that the screen must be connected to the camera **before** the camera is powered. 
 
 ## Remote use  (with Internet access)
