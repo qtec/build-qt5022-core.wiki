@@ -1,6 +1,8 @@
-Welcome to the tutorial for the <insert_stuff>. This tutorial will guide you through how to set up and use your new camera. 
+Hi!
 
-If this tutorial is missing something you can either request an addition <here> or contribute!
+This is a collection of tutorials that will show you how start using a Qtechnology camera. It is written in a very practical way.
+
+All you need is a Qtechnology Camera and a bootable media (CFAST, USB stick...) with a our Linux Distribution. 
 
 
 ## Table of contents
