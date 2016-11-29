@@ -9,6 +9,8 @@ To start using your camera all you need is:
 * Mini Display Port to HDMI/DVI connector ... (must be an **active** converter, please contact us for a list of tested converters).
 * Ethernet cable (for remote use)
 
+Check out this [video](https://www.youtube.com/watch?v=hSakS4cb4M) with the camera setup
+
 ### Connecting the bootable media
 
 ### CFAST
