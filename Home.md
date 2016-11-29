@@ -7,6 +7,7 @@ All you need is a Qtechnology Camera and a bootable media (CFAST, USB stick...) 
 
 ## Table of contents
 
+1. [[Introduction]]
 1. [[Setup]]
 2. [[GWT]]
 3. [[Video4Linux]]
