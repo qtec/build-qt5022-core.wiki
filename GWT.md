@@ -7,7 +7,7 @@ The camera interface is a web based solution built using GWT. It is accessible t
 The camera interface allows the user to:
 - View a live stream from the camera
 - Download JPEG, PPM and RAW images from the camera
-- Access to all [Video4Linux](../Video4Linux) controls
+- Access to all [Video4Linux](Video4Linux) controls
 - Easy setup of different settings like: framerate, exposure time, image size (and cropping area), adjust white balance, etc
 
 It also has some utilities for analyzing the images: histogram, color mapping, sharpness (focus) measurements, etc.
@@ -125,7 +125,7 @@ Smaller images allow for a higher output framerate (as well as reducing the load
 Therefore it is possible to select a smaller area of the sensor from which the images should be produced, this is referred to as cropping.
 With Qtec cameras the user is able to select multiple cropping areas to compose the image: up to eight regions with the same width but varying height.
 
-See the chapter on the [Image Size Tab](#image-size-tab) for more information.
+See the chapter on the [Image Size Tab](GWT#image-size-tab) for more information.
 
 ### Line skipping
 
