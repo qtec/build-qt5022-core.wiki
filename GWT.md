@@ -186,6 +186,12 @@ Setting binning to 3x2:
 
 add images
 
+## Trigger and Flash
+
+### Trigger
+
+### Flash
+
 # Camera Interface Tabs/Pages
 
 Overview of the different available pages and their functions
@@ -198,16 +204,25 @@ It is made of an [Image Viewer](GWT#image-viewer-area) and a control area.
 ### Control Area
 
 The controls present in the control area of the Camera Settings Tab are the ones related to basic camera functionality:
+
 - [Pixel Mode](GWT#pixel-formats): the format of the output images.
  - Note that independent of the pixel format the images are always rendered as 24bit RGB (converted to JPEG) in the live image viewer
+
 - Sensor bit mode: 10 or 12 bits
+
 - Image Size: shows the current image size
  - Contains a shortcut button to the [Image Size Tab](GWT#image-size-tab) where is possible to adjust the desired cropping area inside the sensor
+
 - Frame rate: in frames per second (limited by the image size)
+
 - Exposure time: in micro seconds (limited by the frame rate)
+
 - Analog gain: the CMOS sensor allows for adding an analog gain to the images
+
 - Image flipping: allows for flipping the image horizontally/vertically (built-in CMOS sensor functionality)
+
 - Color Settings: shortcut button to the [Color Calibration Tab](GWT#color-calibration-tab) where white balance can be done
+
 - Trigger and Flash sub-panel: allows for adjusting the trigger and output flash signal functionality
  -Trigger functionality: governs the frame generation
      - Trigger Mode
