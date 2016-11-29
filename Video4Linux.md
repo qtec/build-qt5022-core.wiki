@@ -4,6 +4,7 @@ Reference link definition
 [officialsite]: https://www.linuxtv.org/
 [apidoc]: https://www.linuxtv.org/downloads/v4l-dvb-apis-new/index.html
 [gcclink]: GCC
+[ndarrayref]: https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html
 # Introduction
 
 Video4Linux, or for sorter v4l, is an API and a set of drivers implementing it, for real time capture of video in Linux. There are multiple multiple usb, webcam and TV tuners supporting this API, thus making it easier for software developers to add video support to their applications. Currently, the supported version of v4l is version 2, or v4l2. For additional information you can check the [official site][officialsite] as well as the [Linux Media Subsystem Documentation][apidoc]
@@ -68,7 +69,24 @@ b. set the wrapper so it does not try to reset controls
 
 # Capture an image <a name="capture"></a>
 
+Capturing an image is as simple as doing the following:
+
+```Python3
+img = wrapper.capture()
+```
+The returned image is an [numpy.ndarray][ndarrayref], which can be used in ScyPy and OpenCV-Python, so if we want to capture an image and present it we can do this:
+
+```Python3
+
+```
+
 # Get and set controls <a name="getsetctrl"></a>
+
+Controls can be set and changed in the application by using the 'get_ctrl' and 'set_ctrl' functions. The wrapper knows the type of the control and will try to convert the input to the correct type if possible. if you type:
+```
+wrapper.get_ctrl
+```
+and hit 'tab' in the python (or ipython) terminal, you will get a complete list of all controls for which you can get the current values of. the same holds for 'set_ctrl'. Alternatively, if you wish to get an entire list of all available controls, 
 
 # Streaming video <a name="streaming"></a>
 
