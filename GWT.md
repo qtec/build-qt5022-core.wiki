@@ -21,13 +21,13 @@ Open a browser and type the camera IP address on the address bar.
 The Qtec cameras have a default setup which expects a DHCP address at ETH port A and have a fixed IP address (10.100.10.100) at ETH port B.
 
 The following page will load:
-![GWT Camera Interface](https://github.com/DmtKats/qdocdemo/blob/master/Camera%20settings.png)
+![GWT Camera Interface](img/Camera%20settings.png)
 
 ## Interface Overview
 
 The camera interface is divided into tabs which group certain functions together.
 
-![Interface Overview](https://github.com/DmtKats/qdocdemo/blob/master/Interface%20overview.png)
+![Interface Overview](img/Interface%20overview.png)
 Camera Interface Overview: highlighting the different areas of the interface
 
 ### Header area
@@ -58,7 +58,7 @@ Shows a live feed from the camera and has some built in functionality:
 
 - Color mapping bar: allows the user to enable color mapping of the image. It substitutes the existing colors with an “artificial” color encoding based on the pixel intensity (grayscale values). Areas with higher intensity will be reddish and lower intensities will be blueish (with orange, yellow, green and cyan in between). It can be used to highlight certain features in the images. It is possible to adjust the limit values (the minimum which will be blue and the maximum which will be red) manually or automatically (based on the image limits).
 
-![Color Mapping example](https://github.com/DmtKats/qdocdemo/blob/master/color%20map.png)
+![Color Mapping example](img/color%20map.png)
 Color Mapping example: Red and Blue values automatically adjusted based on the minimum and maximum pixel intensities of the image by using the "Get Range" button
 
 - Download button: allows saving a PPM file (uncompressed image format) of the image
@@ -66,7 +66,7 @@ Color Mapping example: Red and Blue values automatically adjusted based on the m
 
 - Channel mapping bar: allows the user to change the mapping of the different image channels (red, green and blue). Different channels can be for example isolated, if desired.
 
-![Channel Mapping: isolating blue channel](https://github.com/DmtKats/qdocdemo/blob/master/channel%20mapping%20blue.png)
+![Channel Mapping: isolating blue channel](img/channel%20mapping%20blue.png)
 Channel Mapping example: isolating the blue channel
 
 - Image manipulation bar: allows for some simple image manipulations
@@ -84,7 +84,7 @@ Channel Mapping example: isolating the blue channel
 
 Contrast Stretch: Off      |  Contrast Stretch: Extremes Cutoff
 :-------------------------:|:-------------------------:
-<img src="https://github.com/DmtKats/qdocdemo/blob/master/contrast%20strech%20off.png" width="100%" alt=Contrast Stretch: Off> | <img src="https://github.com/DmtKats/qdocdemo/blob/master/contrast%20strech%20extremes.png" width="100%" alt=Contrast Stretch: Extremes Cutoff>
+<img src="img/contrast%20strech%20off.png" width="100%" alt=Contrast Stretch: Off> | <img src="img/contrast%20strech%20extremes.png" width="100%" alt=Contrast Stretch: Extremes Cutoff>
 Contrast Stretch example: Without contrast stretching vs with "Extremes Cutoff" contrast stretching method
 
 - Histogram button: opens a histogram window
@@ -95,7 +95,7 @@ Contrast Stretch example: Without contrast stretching vs with "Extremes Cutoff" 
  - Information about peak value
  - The histogram box can be moved around freely
 
-![Histogram](https://github.com/DmtKats/qdocdemo/blob/master/histogram.png)
+![Histogram](img/histogram.png)
 Histogram example
 
 # Camera Features
