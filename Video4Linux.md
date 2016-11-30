@@ -5,6 +5,7 @@ Reference link definition
 [apidoc]: https://www.linuxtv.org/downloads/v4l-dvb-apis-new/index.html
 [gcclink]: GCC
 [ndarrayref]: https://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.html
+[gwtlink]: GWT
 # Introduction
 
 Video4Linux, v4l in short, is an API and a set of drivers implementing it, for real time capture of video in Linux. There are multiple USB devices, webcam and TV tuners supporting this API, thus making it easier for software developers to add video support to their applications. Currently, the supported version of v4l is version 2, or v4l2. For additional information you can check the [official site][officialsite] as well as the [Linux Media Subsystem Documentation][apidoc]
@@ -98,9 +99,9 @@ Controls can be set and changed in the application by using the 'get_ctrl' and '
 
 Alternatively, if you wish to get an entire list of all available controls, you can do:
 
-'''Python 
+```Python 
 w.pprint_ctrls() 
-'''
+```
 This will give you an entire list of the controls, their type, minimum, maximum and default values.
 
 As a note, there is a UI in [GWT][gwtlink] for manipulating v4l2 controls, which is more useful if the user wishes to change values on the fly.
