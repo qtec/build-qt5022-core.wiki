@@ -1,6 +1,6 @@
 [v4l2link]: Video4Linux
 [doclink]: https://gstreamer.freedesktop.org/documentation/index.html
-
+[plugindoc]: https://gstreamer.freedesktop.org/documentation/plugins.html
 # Introduction
 
 Taken from the GStreamer [main page](https://gstreamer.freedesktop.org/):
@@ -73,7 +73,14 @@ So far we have seen elements, properties, data negotiation. However we have not 
 ```
 gst-inspect-1.0 v4l2src
 ```
-Whoa! that is a lot of information! 
+Whoa! that is a lot of information! The information for an element is similar to the information that is on the official GStreamer [plugin documentation][plugindoc]. so you can always use that instead. There is a lot of details, too much for this tutorial, but a simple overlook:
 
+* Factory and Plugin details: Information like version number, author, installation dir are located here.
+* Pad templates: These are the formats that the element can support. The key things to remember starting off: data leaving an element comes from a source, or 'src'. Data entry points to an element are 'sink's. Pay attention to the details of the supported caps. Just because a specific cap may be supported does not mean it will! E.g. for v4l2src there is a wide range of properties. However, it is the device that it connect to that limits the range of options. 
+* Pads: These are the actual pads that the element provides.
+* Element properties: The list of properties that can be changed for the element.
+* Element Signals: Special signals that the application can connect to. 
+
+#For more information
 
 For a more detailed overview, frequently asked questions, tutorials and the developer manual, you should check the [official documentation][doclink]
