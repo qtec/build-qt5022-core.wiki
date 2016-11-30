@@ -5,7 +5,7 @@ Qtec cameras provides a good set of tools for profiling your imaging application
 
 ## gst-top-1.0
 
-gst-top provides a simple overview of a [[Gstreamer]] Pipeline, showing the percentage of CPU and time used. To use it just run add gst-top-1.0 before the Gstreamer app that you want to profile:
+gst-top is part of gst-instruments. It provides a simple overview of a [[Gstreamer]] Pipeline, showing the percentage of CPU and time used. To use it just run add gst-top-1.0 before the Gstreamer app that you want to profile:
 
 ```
 root@qt5022-fglrx:~# gst-top-1.0 gst-launch-1.0 videotestsrc num-buffers=100 ! autovideosink
@@ -27,4 +27,6 @@ autovideosink0-actual-sink-xvimage     0.0    0.0      0 ns
 pipeline0                              0.0    0.0      0 ns
 
 ```
+
+You can find more information about gst-top-1.0  at its [official page](https://github.com/kirushyk/gst-instruments)
 
