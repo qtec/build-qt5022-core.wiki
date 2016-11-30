@@ -9,7 +9,7 @@ This is a collection of tutorials that will show you how start using a Qtechnolo
 1. [[First Steps]]
 2. [[GWT]]
 3. [[Video4Linux]]
-4. [[ScyPy]]
+4. [[SciPy]]
 5. [[OpenCV]]
 6. [[GStreamer]]
 1. [[GStreamer Advanced]]
