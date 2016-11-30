@@ -74,3 +74,13 @@ After installing that package we get the following output, Where all the symbols
 
 We can even get a more detailed view if we use the arrow keys to move to one of the items and press enter and select the option Annotate. That will show you the specific assembly instruction where the time is consumed.
 ![perf3](img/perf3.png)
+
+## LTTNG
+
+Qtec cameras also support Linux Trace Toolkit Next Generation. Its usage goes beyond the scope of your document. You can install LTTNG on your camera with the following command:
+
+```
+root@qt5022-fglrx:~# apt-get install lttng-modules lttng-tools
+```
+
+The [official documentation](http://lttng.org/docs/) goes through all its capabilites
