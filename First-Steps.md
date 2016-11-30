@@ -73,7 +73,6 @@ To launch a new shell, click on New>Terminal
 ![newterminal](img/newterminal.png)
 
 To launch a new python console, click on New>Python 3
-![newterminal](img/newterminal.png)
 
 Jupyter has support for auto completion and syntax highlighting. 
 
