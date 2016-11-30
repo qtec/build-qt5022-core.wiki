@@ -28,12 +28,15 @@ Enter the new password (minimum of 5 characters)
 Please use a combination of upper and lower case letters and numbers.
 New password: 
 ```
-## SSH to the camera
 
-Instead of using a keyboard and a mouse, you can connect to a camera using ssh. You can obtain the IP of the camera from the local console using _ifconfig_
+## Obtain the camera's IP 
+
+By default the camera will try obtain an IP via _DHCP_ on its port ETH-A. Make sure that the camera is connected before starting the camera.
+
+You can obtain the IP of the camera from the local console using _ifconfig_
 
 ```bash
-root@qt5022-fglrx:~# ifconfig 
+root@qt5022-fglrx:~# ifconfig eth0
 eth0      Link encap:Ethernet  HWaddr 00:50:C2:C2:7A:A8  
           inet addr:192.168.2.213  Bcast:192.168.2.255  Mask:255.255.255.0
           inet6 addr: fe80::250:c2ff:fec2:7aa8%119/64 Scope:Link
@@ -43,33 +46,36 @@ eth0      Link encap:Ethernet  HWaddr 00:50:C2:C2:7A:A8
           collisions:0 txqueuelen:1000 
           RX bytes:3768259 (3.5 MiB)  TX bytes:250806 (244.9 KiB)
           Memory:d0080000-d00fffff 
-
-eth1      Link encap:Ethernet  HWaddr 00:50:C2:C2:7A:A9  
-          inet addr:10.100.10.100  Bcast:10.100.10.255  Mask:255.255.255.0
-          UP BROADCAST MULTICAST  MTU:1500  Metric:1
-          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:1000 
-          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
-          Memory:d0000000-d007ffff 
-
-lo        Link encap:Local Loopback  
-          inet addr:127.0.0.1  Mask:255.0.0.0
-          inet6 addr: ::1%119/128 Scope:Host
-          UP LOOPBACK RUNNING  MTU:65536  Metric:1
-          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:1 
-          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
 ```
 
-> Ethernet port ETH-B of the camera always has the IP *10.100.10.100*
+By default, ethernet port ETH-B of the camera always has the IP *10.100.10.100*
+
+
+## SSH to the camera
+
+
+Instead of using a keyboard and a mouse, you can connect to a camera using ssh. The camera has installed an embedded implementation of ssh called dropbear. You can get the full documentation at its [website](https://matt.ucc.asn.au/dropbear/dropbear.html)
 
 ```bash
 ricardo@neopili:~$ ssh root@10.100.10.100
 root@qt5022-fglrx:~# 
 ```
 
+SSH can also be used to copy files from/to the camera. On linux you can use scp and in linux [WinSCP](https://winscp.net/eng/index.php)
+
+## Jupyter notebook
+
+Cameras run by default a Jupyter notebook. To use it just point your browser to the camera IP port 8888. Eg: http://10.100.10.10:8888
+
+Jupyter notebook provides a web interface to a terminal, file upload or a python3 console. You can get the full documentation of Jypyter on its [web site](https://jupyter.readthedocs.io/en/latest/index.html)
+
+To launch a new shell, click on New>Terminal 
+![newterminal](img/newterminal.png)
+
+To launch a new python console, click on New>Python 3
+![newterminal](img/newterminal.png)
+
+Jupyter has support for auto completion and syntax highlighting. 
 
 ## Update camera
 
