@@ -9,6 +9,7 @@ The camera can be restored with the original image following this steps. You are
 1. [Root File System](http://release.qtec.com:5022/core/cesium/qt5022-fglrx/images/qtec-core-dev-image-qt5022-fglrx.tar.gz)
 1. [Bootloader](http://release.qtec.com:5022/core/cesium/qt5022-fglrx/images/bootx64.efi)
 
+> Please not that the camera makes use of **CFAST**, not Compact Flash. Despite the similar name they are two completely different and incompatible products
 
 and follow this steps:
 
