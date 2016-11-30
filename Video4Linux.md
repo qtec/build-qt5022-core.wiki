@@ -93,7 +93,7 @@ pilimg.show()
 
 Controls can be set and changed in the application by using the 'get_ctrl' and 'set_ctrl' functions. The wrapper knows the type of the control and will try to convert the input to the correct type if possible. if you check the name space of the wrapper (this can be done by either the variable followed by a period '.', so 'wrapper.' and pushing 'tab' twice, or you can type 'dir(wrapper)'), you will see that there are a series of functions with certain standard prefixes. these are:
 
-* get_ctrl_<control name>, set_ctrl_<control name>: These are the most standard controls, used for getting and setting valraibles like integers and strings. If you input a value that does not fit the type of the control, the wrapper will try and convert it into the correct format.
+* get_ctrl_"control name", set_ctrl_{control name}: These are the most standard controls, used for getting and setting valraibles like integers and strings. If you input a value that does not fit the type of the control, the wrapper will try and convert it into the correct format.
 * turn_on_<control name>, turn_off_<control name>, switch_<control name>: These replesent switches, that can either be on or off. There is also a utility function for inverting the control value.
 * select_<control name>_<selection name>: These represent a menu of possible options. running one of these functions will change the specific menu to the selected value.
 
