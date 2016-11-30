@@ -188,15 +188,13 @@ Before binning: full image
      - set Vertical Binning to 2 (or otherwise desired value)
      - set Output Scaler to 16384/(horizontal_binning x vertical_binning) = 16384/(3 x 2) = 2731
          - this ensures that the pixels have in fact been averaged (we have divided their intensities by 6) so there should be no saturation (unless saturation was present in the original image)
-
-![3x2 binning, output_scaler=2731](img/gwt/binning3x2 output_scaler=2731.png)
-3x2 binning with output_scaler=2731 (note that the image light level is the same as before binning)
-
          - now the Output Scaler can be adjusted in order to result in the desired pixel intensity (higher values = brigther images)
              - in case case I have set it up to 4800
 
-![3x2 binning, output_scaler=4800](img/gwt/binning3x2 output_scaler=4800.png)
-3x2 binning with output_scaler=4800 (note that the image light level is higher now)
+Output Scaler = 2731      |  Output Scaler = 4800
+:-------------------------:|:-------------------------:
+<img src="img/gwt/binning3x2%20output_scaler=2731.png" width="100%" alt=3x2 binning, output_scaler=2731> | <img src="img/gwt/binning3x2%20output_scaler=4800.png" width="100%" alt=3x2 binning, output_scaler=4800>
+Adjusting the Output Scaler: 2731 vs 4800
 
 - Now the cropping can be adjusted in [Image Size Tab](GWT#image-size-tab) if desired
 
