@@ -8,7 +8,7 @@ The complete documentation for this ecosystem can be found at the [SciPy Website
 
 On the standard Qtec image there is a Jupyter notebook instance running at the camera port 8888. To access it, just point your browser to the address http:://CAMERA_IP:8888 .
 
-> On the [First Steps] chapter you can learn how to obtain your camera's IP.
+> On the [[First Steps]] chapter you can learn how to obtain your camera's IP.
 
 ## Skimage-tutorials
 
