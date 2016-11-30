@@ -1,3 +1,5 @@
+[v4l2link]: Video4Linux
+
 # Introduction
 
 Taken from the GStreamer [main page](https://gstreamer.freedesktop.org/):
@@ -28,6 +30,12 @@ Elements use Pads to communicate data to one another. Pads connect to one anothe
 
 ![GStreamer pipe demo](img/GStreamer/gstdemopipe1.png)
 
+In the example we see 3 elements: The source is colored in red, the filter in green and the sink in blue. In this example we are capturing images using a source that can read from a [v4l2][v4l2link] device. The data is being output to X using a sink that handles image presentation via X. So what does the filter do? if we look at the data flow going in and out of the filter we see that there is information on the type of data being passed between the elements. In this case we will see that the format going into the filter is YUY2 and the output is BGRx. X expects data to be in xBGR, however the device in this case cannot produce data in that format. We need an element that will transform the data into the correct form for the sink to show it. For this reason we use a 'videoconvert' element. 
+
+The above example can be produced by running a single line in a linux terminal:
+
+```Bash
+gst-launch-1.0 v4l2src ! videoconvert ! ximagesink
 
 # Installation
 
@@ -37,3 +45,17 @@ Installing GStreamer on Linux can be done using the package manager, in our case
 apt-get update
 apt-get install gstreamer1.0
 ```
+
+This will install the GStreamer core elements and tools. However, you will need the actual elements to start development. There are 4 additional packages for that:
+
+```Bash
+apt-get install gstreamer1.0-plugins-base
+apt-get install gstreamer1.0-plugins-good
+apt-get install gstreamer1.0-plugins-ugly
+apt-get install gstreamer1.0-plugins-bad
+```
+These packages have a large range of elements that may not all be necessary for your application. These packages are made up of smaller packages, each containing a small subset of common elements. If you know which elements you need you can always look for the specific packages containing the elements you need and install those instead.
+
+# Command line tools
+
+## gst-launch
