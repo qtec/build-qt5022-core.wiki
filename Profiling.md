@@ -30,3 +30,19 @@ pipeline0                              0.0    0.0      0 ns
 
 You can find more information about gst-top-1.0  at its [official page](https://github.com/kirushyk/gst-instruments)
 
+## perf
+
+Perf is a Linux profiler that uses performance counters. There is an extensive tutorial for perf on its [wiki](https://perf.wiki.kernel.org/index.php/Tutorial), here we will just go through its basic use for system wide profiling.
+
+#### perf-top
+
+This command generates and displays a performance counter profile in real time. To use it, just run as root
+
+```
+root@qt5022-fglrx:~# perf top
+```
+
+That will generate a real time view like this: ![perf](img/perf.png)
+
+
+
