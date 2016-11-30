@@ -6,6 +6,7 @@ This is a collection of tutorials that will show you how start using a Qtechnolo
 
 1. [[Introduction]]
 1. [[Setup]]
+1. [[First Steps]]
 2. [[GWT]]
 3. [[Video4Linux]]
 4. [[ScyPy]]
