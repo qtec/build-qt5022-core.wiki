@@ -44,5 +44,29 @@ root@qt5022-fglrx:~# perf top
 
 That will generate a real time view like this: ![perf](img/perf.png)
 
+The first column represents the cpu% used, the second column the library/application name and the third the symbol (function name) where the cpu time is spent.
 
+If perf does not have the symbol information of a library it will shot its address.
+
+You can install the symbol information of a library installing its -dbg package. Eg. For libc:
+
+```root@qt5022-fglrx:~# sudo apt-get install libc6-dbg
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following NEW packages will be installed:
+  libc6-dbg
+0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+Need to get 6703 kB of archives.
+After this operation, 0 B of additional disk space will be used.
+Get:1 http://release.qtec.com:5022/core/cesium/qt5022-fglrx/deb/bobcat_64/ ./ libc6-dbg 2.23-r0.17 [6703 kB]
+Fetched 6703 kB in 1s (6591 kB/s)
+Selecting previously unselected package libc6-dbg.
+(Reading database ... 27852 files and directories currently installed.)
+Preparing to unpack .../libc6-dbg_2.23-r0.17_amd64.deb ...
+Unpacking libc6-dbg (2.23-r0.17) ...
+Setting up libc6-dbg (2.23-r0.17) ...
+```
+
+After installing that package we get the following output, Where all the symbols of libc are resolved (no more 0x...) ![perf2](img/perf2.png)
 
