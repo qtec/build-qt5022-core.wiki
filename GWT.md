@@ -273,6 +273,10 @@ Remember to add a pull-up resistor (between the +24V and the flash) in order to 
 ![Camera back plate](img/gwt/camera back.JPG)
 Camera back plate
 
+## Xform
+
+TODO
+
 # Camera Interface Tabs/Pages
 
 Overview of the different available pages and their functions
@@ -467,3 +471,15 @@ The functions which have their own dedicated tabs can also be modified from here
 
 This tab also provides a button "Stop Frame Grabber" which causes the camera interface to immediately (instead of having to wait for the 5 seconds timeout) release the video device (as long as no tab with an "image viewer" is open).
 See [IMPORTANT](gwt#important) under [Tabs/Pages](gwt#tabs/pages) of the [Interface Overview](gwt#interface-overview).
+
+## Utilities
+
+TODO
+
+### Focus Adjustment
+
+TODO
+
+### Lens calculator
+
+TODO
