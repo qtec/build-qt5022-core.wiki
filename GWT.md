@@ -401,11 +401,21 @@ It is made of an [Image Viewer](GWT#image-viewer-area) and a control area.
 The image viewer contains the camera image and an overlayed red rectangle.
 This rectangle defines a measuring area in the image.
 The size and position of the measuring area can be adjusted by using the "Box Controls" collapsible panel.
+
+![Color Calibration, Box Controls](img/gwt/color calibration box controls.png)
+Color Calibration: Box Controls
+
 This measuring area is used in order to calculate some useful information:
 - minimum, maximum and average values for each color channel (present in the table in the control area)
 - calculate a color histogram
-- measure the intensity profile (in either the horizontal or the vertical directions)
+- measure the intensity profile, in either the horizontal or the vertical directions (useful for analyzing the light distribution across the image)
 - perform automatic white balancing (if a neutral gray target covers the entire measuring area)
+
+![Color Calibration, Histogram](img/gwt/color calibration histogram.png)
+Color Calibration: Histogram
+
+![Color Calibration, Intensity Profile](img/gwt/color calibration intensity profile.png)
+Color Calibration: Intensity Profile (horizontal direction: x-axis)
 
 ### Control Area
 
@@ -417,14 +427,33 @@ The controls present in the control area of the Color Calibration Tab are the on
  - Green Digital Gain: green channel gain (digital, will increase noise level)
  - Blue Digital Gain: blue channel gain (digital, will increase noise level)
  - Auto White Balance button: performs automatic white balance (will adjust the color sliders above) by using the color measurements for the selected area (requires a neutral grey target to cover the entire measuring area).
-
-### TODO
-
-add images
+ - Auto White Balance settings: select which value the white balance function should use as the target
+     - "Use red channel as Auto WB target value" box: will automatically fill "Auto WB target value" with the red channel average value
+     - "Auto WB target value": manually adjust the target value for the white balance function
 
 ### Performing White Balancing
 
+White balance is the process of removing unrealistic color casts, so that objects which appear white in person are rendered white in an image. Proper camera white balance has to take into account the "color temperature" of a light source, which refers to the relative warmth or coolness of white light.
 
+It is possible to perform white balancing in the camera by adjusting the individual gains of each color channel (in this way compensating for both uneven color response in the sensor itself as well ad uneven color distribution of a light source).
+
+In order to perform automatic white balancing:
+- Make sure that a neutral gray target covers the entire measuring area (neutral grey cards are normally available in photography shops).
+- click on the "Auto White Balance" button
+
+The values of the 3 color sliders will be automatically adjusted in order to make the average values of each color channel equal.
+
+Note that using color gains below 1x is discouraged since it can result in "color artifacts" in case of image saturation (consider a white saturated image, each channel should have an intensity of 255; in case fx the green channel has a gain below 1x it will end up with a "clipped" value below 255; this will cause the white image to look purplish).
+Therefore in order to achieve better results it is recommended adjust the following before running "Auto White Balance":
+- Un-mark the "Use red channel as Auto WB target value" box
+- Set the "Auto WB target value" box to the highest average value (among the 3 color channels) from the measuring table (remember to round up)
+This will ensure that the color gains stay above 1x.
+
+![Color Calibration, before White Balance](img/gwt/color calibration before white balance.png)
+Color Calibration: before White Balance
+
+![Color Calibration, after White Balance](img/gwt/color calibration after white balance.png)
+Color Calibration: after White Balance
 
 ## V4L Parameters Tab
 
