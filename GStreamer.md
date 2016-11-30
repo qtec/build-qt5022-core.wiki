@@ -64,9 +64,16 @@ This allows you to test different pipelines by passing a string representation o
 gst-launch-1.0 v4l2src device=/dev/qt5023_video1 ! videoconvert ! ximagesink
 ```
 
-Elements are connected with exclamation marks ('!'), elements with spaces between each other are not connected. in the aboive example there is the additional string: `device=/dev/qt5023_video1`. Elements have properties that can change their behavior. Properties always follow the element they are affecting. In this case, we need the v4l2src to point to the correct device to perform video capture. In the QTec camera the pipeline was run on, that was at /dev/qt5023_video1. 
+Elements are connected with exclamation marks ('!'), elements with spaces between each other are not connected. in the aboive example there is the additional string: `device=/dev/qt5023_video1`. Elements have properties that can change their behavior. Properties always follow the element they are affecting. In this case, we need the v4l2src to point to the correct device to perform video capture. In the QTec camera the pipeline was run on, that was at /dev/qt5023_video1.
 
+##gst-inspect
 
+So far we have seen elements, properties, data negotiation. However we have not seen how we can look up this information. For this we have gst-inspect:
+
+```
+gst-inspect-1.0 v4l2src
+```
+Whoa! that is a lot of information! 
 
 
 For a more detailed overview, frequently asked questions, tutorials and the developer manual, you should check the [official documentation][doclink]
