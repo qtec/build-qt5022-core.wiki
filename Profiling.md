@@ -50,7 +50,8 @@ If perf does not have the symbol information of a library it will shot its addre
 
 You can install the symbol information of a library installing its -dbg package. Eg. For libc:
 
-```root@qt5022-fglrx:~# sudo apt-get install libc6-dbg
+```
+root@qt5022-fglrx:~# sudo apt-get install libc6-dbg
 Reading package lists... Done
 Building dependency tree       
 Reading state information... Done
@@ -68,5 +69,6 @@ Unpacking libc6-dbg (2.23-r0.17) ...
 Setting up libc6-dbg (2.23-r0.17) ...
 ```
 
-After installing that package we get the following output, Where all the symbols of libc are resolved (no more 0x...) ![perf2](img/perf2.png)
+After installing that package we get the following output, Where all the symbols of libc are resolved (no more 0x...)
+![perf2](img/perf2.png)
 
