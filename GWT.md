@@ -21,7 +21,7 @@ Open a browser and type the camera IP address on the address bar.
 The Qtec cameras have a default setup which expects a DHCP address at ETH port A and have a fixed IP address (10.100.10.100) at ETH port B.
 
 The following page will load:
-![GWT Camera Interface](img/Camera%20settings.png)
+![GWT Camera Interface](img/gwt/Camera%20settings.png)
 
 ## Interface Overview
 
