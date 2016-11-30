@@ -16,5 +16,5 @@ This is a collection of tutorials that will show you how start using a Qtechnolo
 8. [[Profiling]]
 9. [[Remote Compilation]]
 10. [[Yocto]]
-11. [[Image recovery]]
+11. [[Restore Factory Settings]]
 
