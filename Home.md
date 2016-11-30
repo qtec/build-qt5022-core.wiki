@@ -19,3 +19,6 @@ This is a collection of tutorials that will show you how start using a Qtechnolo
 10. [[Yocto]]
 11. [[Restore Factory Settings]]
 
+
+Please open an [issue](../../issues) if you need help or you found a bug
+
