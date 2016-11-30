@@ -26,7 +26,7 @@ For the Qtechnology cameras, we support the v4l2 API. Thus, the features of the 
 For now we will only talk about using v4l2 in Python. If you wish to see how to add v4l2 to a C application, please check out the tutorial on [GCC][gcclink]
 
 
-# Installation
+# Installation <a name="Installation"></a>
 
 On the command line run:
 ```bash
