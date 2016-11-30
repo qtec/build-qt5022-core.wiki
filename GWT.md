@@ -44,9 +44,22 @@ Lastly, on the right side of the menu bar there is a box for the selection of th
 
 ### Tabs/Pages
 
+As mentioned before the different tabs/pages group certain functions together.
+They are meant to provide an easier interface for adjusting different camera parameters (instead of having to operate directly on [Video4Linux](Video4Linux) controls/settings).
+
 Most of the tabs/pages available have a similar layout:
 - An image viewer area to the left: showing a live stream from the camera
 - And a control panel to the right: where different camera settings can be adjusted (the available controls depend on the chosen tab)
+
+#### IMPORTANT
+
+Note that all tabs fetch the current values of the video4linux controls when loading, however they do not update themselves automatically.
+Therefore if multiple tabs are open simultaneously the changes made to video4linux controls in one tab won't be reflected in the other tabs unless the browser page is reloaded (by pressing F5 on a keyboard or the browser reload button).
+
+Also note that the [Video4Linux](Video4Linux) standard dictates that a capturing video device can only be opened by one process at a time.
+The GWT camera interface handles this restriction on the server level, allowing several tabs to be open simultaneously (simultaneously streaming images).
+However outside applications (user applications) won't be able to read frames out of the video device while any tab with a "image viewer" is opened (since it claims the video device).
+The camera interface will release the video device a short time (~5 seconds timeout) after the last browser window with a "image viewer" is closed.
 
 ### Image Viewer Area
 
@@ -205,9 +218,60 @@ Binning + Cropping : before cropping vs after cropping
 
 ## Trigger and Flash
 
+The camera has 2 very useful IO (input/output) signals: input trigger and output flash.
+The trigger is related to frame generation while the flash can be used to drive external light systems (or synchronize several cameras together).
+
 ### Trigger
 
-### Flash
+The camera allows for advanced control of the frame generation timings.
+This will be referred to as the "trigger mode".
+
+In the default mode (Self timed) the camera will produce frames based on the selected frame rate and exposure time.
+
+It is possible, however, to make the camera produce images based on an external signal (input trigger signal).
+
+This is useful, for example, when it is desired to synchronize several cameras together.
+In this case one camera will be the master: it will run in the "self timed" mode and generate a trigger signal for the slave cameras.
+The slave cameras have then to be setup to use one of the 2 external trigger modes: "External trigger" or "External exposure".
+
+If "External trigger" is selected the slave camera will produce frames based on the input trigger signal and the selected (in the slave camera) exposure time.
+In this way the slave camera will start a frame capture at the same time of the master but with the possibility of a shorter or longer exposure time.
+
+If "External exposure" is selected the slave camera will produce frames based on the input trigger signal and the signal duration will be used to govern the exposure time (instead of using the slave camera exposure time).
+This will effectively cause the slave camera to completely "mimic" the master camera.
+
+It is also possible to add a delay to the frame generation ("External trigger delay") when using one of the 2 external trigger modes.
+
+The default expected input trigger signal is +24V active-low.
+But it is possible to invert its polarity by using "Invert Trigger Polarity".
+
+Moreover it is also possible to set the trigger mode to "Idle" which will prevent the camera from producing images.
+This mode can be used in together with the "Manual Trigger" video4linux control in order to trigger a single frame capture.
+
+The trigger settings can be easily adjusted in the "Trigger and Flash sub-panel" inside the [Camera Settings Tab](GWT#camera-settings-tab).
+
+### Output Flash
+
+The flash is an output signal the camera generates whenever it is producing a frame.
+It can therefore be used to synchronize external hardware: for example driving an external light system (so that the light is only on during frame capture) or synchronizing the frame capture of several cameras together.
+
+The default output flash signal is +24V active-low.
+But it is possible to invert its polarity by using "Invert Flash Polarity".
+
+It is also possible to disable the signal by using "Disable Flash".
+
+The flash settings can be easily adjusted in the "Trigger and Flash sub-panel" inside the [Camera Settings Tab](GWT#camera-settings-tab).
+
+### Electrical connections
+
+The input trigger and output flash signals are available in both the IO and PWR connectors located in the back of the camera.
+The input trigger is pin XXX and the output flash is pin XXX.
+
+In order to synchronize 2 cameras together connect the output flash signal of the master camera to the input trigger signal of the slave camera.
+Remember to add a pull-up resistor (between the +24V and the flash) in order to guarantee that the signal will be a stable +24V unless the master camera drives it low (when generating a frame). Otherwise the signal will be sensitive to noise.
+
+![Camera back plate](img/gwt/camera back.JPG)
+Camera back plate
 
 # Camera Interface Tabs/Pages
 
@@ -228,7 +292,7 @@ The controls present in the control area of the Camera Settings Tab are the ones
 - Sensor bit mode: 10 or 12 bits
 
 - Image Size: shows the current image size
- - Contains a shortcut button to the [Image Size Tab](GWT#image-size-tab) where is possible to adjust the desired cropping area inside the sensor
+ - Contains a shortcut button to the [Image Size Tab](GWT#image-size-tab) where is possible to adjust the [desired cropping area](gwt#image-cropping) inside the sensor
 
 - Frame rate: in frames per second (limited by the image size)
 
@@ -240,8 +304,8 @@ The controls present in the control area of the Camera Settings Tab are the ones
 
 - Color Settings: shortcut button to the [Color Calibration Tab](GWT#color-calibration-tab) where white balance can be done
 
-- Trigger and Flash sub-panel: allows for adjusting the trigger and output flash signal functionality
- -Trigger functionality: governs the frame generation
+- [Trigger and Flash](GWT#trigger-and-flash) sub-panel: allows for adjusting the trigger and output flash signal functionality
+ - [Trigger](GWT#trigger) functionality: governs the frame generation
      - Trigger Mode
          - Self timed: will produce frames based on the selected frame rate and exposure time
          - External trigger: produce frames based on the input trigger signal and selected exposure time
@@ -250,10 +314,27 @@ The controls present in the control area of the Camera Settings Tab are the ones
      - Invert Trigger Polarity
      - External trigger delay: delays the frame generation by a desired number of micro seconds (when using one of the external trigger modes)
      - Manual trigger button: causes the sensor to produce a frame
- - Output Flash signal functionality: the camera generates an output flash signal when it generates a frame. This is normally used for driving a light system
+ - [Output Flash](GWT#output-flash) signal functionality: the camera generates an output flash signal when it generates a frame. This is normally used for driving a light system or synchronizing different cameras together
      - Invert Flash polarity
      - Disable Flash
 
 ## Image Size Tab
 
+Allows the user to adjust the [desired cropping area](gwt#image-cropping) inside the sensor as well as using [line skipping](gwt#line-skipping).
+
+### TODO
+
+add image
+
 ## V4L Parameters Tab
+
+As the camera is based on the [Video4Linux](Video4Linux) standard all camera settings can be adjusted through video4linux controls/settings.
+
+However most of the functionality has been grouped into the different tabs/pages in order to provide an easier interface for the user (since in some cases several video4linux controls/settings need to interact in order to generate the desired result).
+
+This page provides a complete list over all available video4linux controls/settings and must be used to interact with functions which don't have their own tabs.
+
+The functions which have their own dedicated tabs can also be modified from here. The user is however responsible for handling the possible interactions between different settings himself.
+
+This tab also provides a button "Stop Frame Grabber" which causes the camera interface to immediately (instead of having to wait for the 5 seconds timeout) release the video device (as long as no tab with an "image viewer" is open).
+See [IMPORTANT](gwt#important) under [Tabs/Pages](gwt#tabs/pages) of the [Interface Overview](gwt#interface-overview).
