@@ -320,7 +320,87 @@ The controls present in the control area of the Camera Settings Tab are the ones
 
 ## Image Size Tab
 
+Present as a sub-menu of "Calibrations".
+
 Allows the user to adjust the [desired cropping area](gwt#image-cropping) inside the sensor as well as using [line skipping](gwt#line-skipping).
+
+It is made of an [Image Viewer](GWT#image-viewer-area) and a control area.
+
+The image viewer contains the camera image, which might be padded (default setting) or not.
+A padded image will have the size of the full sensor and the "unused area" will be filled with gray.
+Padding the image is useful so that the user can visually see where in the sensor the image is originated from.
+
+With padding      |  Without padding
+:-------------------------:|:-------------------------:
+<img src="img/gwt/cropping%20padded.png" width="100%" alt=cropping, padded> | <img src="img/gwt/cropping%20not%20padded.png" width="100%" alt=cropping, not padded>
+Image Cropping : with and without padding
+
+One or more rectangles are overlayed on top of the image (one rectangle per desired cropping area, with a maximum of 8, selected using the "Number of image areas" drop-down box) in order to show the user the selected cropping area (selected using the available sliders).
+The currently active rectangle (which is selected using the "Selected image area" drop-down box) is shown in red while the other ones are shown in green.
+
+![Image cropping, multiple areas](img/gwt/cropping multiple areas.png)
+Image cropping: multiple areas selected (not yet applied)
+
+The desired selection then needs to be applied ("Apply Changes" button) in order to take effect.
+
+![Image cropping, multiple areas, after applying](img/gwt/cropping multiple areas applied.png)
+Image cropping: multiple areas applied
+
+Note that the different cropping areas area allowed to have different heights but must have the same width and horizontal placement.
+Note that the regions must also be ordered respective to their vertical placement in the sensor (for example region 1 must be placed higher in the sensor that region 2).
+
+It is possible to quickly revert to either the full sensor size or the max active sensor area by using the "Full sensor size" and "Max active area" buttons.
+Note that the max active sensor area might be smaller than the full sensor size if the sensor contains special areas like for example black level columns/lines.
+
+Moreover there are also controls present for [line skipping](gwt#line-skipping).
+
+![Image cropping, multiple areas + line skipping, after applying](img/gwt/cropping line skipping.png)
+Image cropping: line skipping applied
+
+### Control Area
+
+The controls present in the control area of the Image Size Tab are the ones related to [image cropping](gwt#image-cropping):
+
+- Pad image checkbox: controls if the image shown in the image viewer area should be padded or not. When active the image will be padded with gray areas, so that the user can visually see where in the sensor the image is placed. Otherwise only the resulting (cropped) image is shown.
+
+- Frame information area: contains information about the current maximum framerate and an estimation of what the maximum framerate will be in case the selected (not yet applied) cropping area is applied (since as previously discussed smaller images allow for higher framerates).
+
+- Cropping Areas Selection panel:
+ - Center selected image area checkbox: when active it will automatically adjust the values of Start X and Y, based on the selected Width and Height, in order to ensure that the resulting cropping area is in the center of the sensor.
+ - Start X slider: select the starting horizontal point of the cropping area
+ - Width slider: select the desired width of the cropping area
+ - Area Selection panel: adjusts how many separated cropping areas are desired and which one is to be currently modified with the position sliders.
+     - Number of image areas drop-down box: adjusts how many separated cropping areas are desired (between 1 and 8)
+         - One rectangle will be overlayed in the image representing the placement of each cropping area
+             - the currently active rectangle is drawn in red while the other ones are drawn in green
+     - Selected image area drop-down box: selects which of the cropping regions is to be currently modified with the position sliders (it's corresponding rectangle is drawn in red while the other ones are drawn in green).
+         - Note that this only refers to the Start Y and Height sliders as the Start X and Width sliders are common for all cropping regions (since they different regions can have different heights but must have the same horizontal position and width).
+ - Start Y slider: select the starting vertical point of the selected cropping area
+ - Height slider: select the desired height of the selected cropping area
+
+- Image subsampling panel: contains the [line skipping](gwt#line-skipping) controls
+ - Number of lines to skip box: tells the sensor to only use every [x+1]th line.
+     - 0 will use the whole image
+     - 1 will skip every other line
+     - 2 will use 1 line and skip 2...
+ - Resulting height: shows the resulting image height after line skipping
+
+- Apply changes button: applies the desired cropping areas on the sensor
+- Max active area button: reverts back to the maximum active sensor area
+- Full sensor size button: reverts back to the full sensor size
+
+## Color Calibration Tab
+
+Present as a sub-menu of "Calibrations".
+
+Allows the user to adjust the color settings of the camera.
+Mostly used in order to achieve white balanced images.
+
+It is made of an [Image Viewer](GWT#image-viewer-area) and a control area.
+
+### Control Area
+
+The controls present in the control area of the Color Calibration Tab are the ones related to color settings:
 
 ### TODO
 
