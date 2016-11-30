@@ -90,17 +90,20 @@ pilimg.show()
 
 # Get and set controls <a name="getsetctrl"></a>
 
-Controls can be set and changed in the application by using the 'get_ctrl' and 'set_ctrl' functions. The wrapper knows the type of the control and will try to convert the input to the correct type if possible. if you type:
-```Python
-w.get_ctrl
-```
-and hit 'tab' in the python (or ipython) terminal, you will get a complete list of all controls for which you can get the current values of. the same holds for 'set_ctrl'. Alternatively, if you wish to get an entire list of all available controls, you can do:
+Controls can be set and changed in the application by using the 'get_ctrl' and 'set_ctrl' functions. The wrapper knows the type of the control and will try to convert the input to the correct type if possible. if you check the name space of the wrapper (this can be done by either the variable followed by a period '.', so 'wrapper.' and pushing 'tab' twice, or you can type 'dir(wrapper)'), you will see that there are a series of functions with certain standard prefixes. these are:
 
-'''Python
-w.pprint_ctrls()
+* get_ctrl_<control name>, set_ctrl_<control name>: These are the most standard controls, used for getting and setting valraibles like integers and strings. If you input a value that does not fit the type of the control, the wrapper will try and convert it into the correct format.
+* turn_on_<control name>, turn_off_<control name>, switch_<control name>: These replesent switches, that can either be on or off. There is also a utility function for inverting the control value.
+* select_<control name>_<selection name>: These represent a menu of possible options. running one of these functions will change the specific menu to the selected value.
+
+Alternatively, if you wish to get an entire list of all available controls, you can do:
+
+'''Python 
+w.pprint_ctrls() 
 '''
-
 This will give you an entire list of the controls, their type, minimum, maximum and default values.
+
+As a note, there is a UI in [GWT][gwtlink] for manipulating v4l2 controls, which is more useful if the user wishes to change values on the fly.
 
 # Streaming video <a name="streaming"></a>
 As we saw before, we can capture images from the device via the `capture()` function. Video is a similar task as it is nothing more than capturing a series of images in succession at a certain rate. However, the capture function is not as efficient at performing such a task, since it is slow, due to a) having to calculate formatting information per capture and b) requiring to perform additional copies in order to retrieve the image from the device. The v4l2 API takes care of this by providing a streaming capability for video capture. Below is a simple python3 script that performs capture and presentation using opencv to output the image to the screen:
@@ -113,6 +116,7 @@ w = create_device_wrapper()
 
 w.apply_format(1024,720,v4l2.V4L2_PIX_FMT_BGR24)
 w.set_fps(30)
+w.request_buffers(3)
 w.stream_on()
 
 streaming = True
