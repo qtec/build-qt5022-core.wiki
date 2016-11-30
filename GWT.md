@@ -398,13 +398,33 @@ Mostly used in order to achieve white balanced images.
 
 It is made of an [Image Viewer](GWT#image-viewer-area) and a control area.
 
+The image viewer contains the camera image and an overlayed red rectangle.
+This rectangle defines a measuring area in the image.
+The size and position of the measuring area can be adjusted by using the "Box Controls" collapsible panel.
+This measuring area is used in order to calculate some useful information:
+- minimum, maximum and average values for each color channel (present in the table in the control area)
+- calculate a color histogram
+- measure the intensity profile (in either the horizontal or the vertical directions)
+- perform automatic white balancing (if a neutral gray target covers the entire measuring area)
+
 ### Control Area
 
 The controls present in the control area of the Color Calibration Tab are the ones related to color settings:
 
+- White Balance Controls: adjust the video4linux parameters related to color settings (used to achieve white balancing in the image)
+ - Analog Gain: the CMOS sensor allows for adding an analog gain (shouldn't increase noise level) to the images (all channels) 
+ - Red Digital Gain: red channel gain (digital, will increase noise level)
+ - Green Digital Gain: green channel gain (digital, will increase noise level)
+ - Blue Digital Gain: blue channel gain (digital, will increase noise level)
+ - Auto White Balance button: performs automatic white balance (will adjust the color sliders above) by using the color measurements for the selected area (requires a neutral grey target to cover the entire measuring area).
+
 ### TODO
 
-add image
+add images
+
+### Performing White Balancing
+
+
 
 ## V4L Parameters Tab
 
