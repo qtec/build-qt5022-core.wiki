@@ -16,7 +16,7 @@ Video4Linux, v4l in short, is an API and a set of drivers implementing it, for r
 
 For the Qtechnology cameras, we support the v4l2 API. Thus, the features of the camera can be controlled via your applications. Not only do we support the C API, but we also provide a Python3 binding of the API, as well as the v4l2wrapper, a library that provides a simplified interface for handling all the features of the camera. In this tutorial we will go over the following:
 
-* [Installation] (#installation)
+* [Installation] (#Installation)
 * [Adding the wrapper to a Python3 script] (#addingchap)
 * [Capture an image] (#capture)
 * [Get and set controls] (#getsetctrl)
@@ -26,7 +26,7 @@ For the Qtechnology cameras, we support the v4l2 API. Thus, the features of the 
 For now we will only talk about using v4l2 in Python. If you wish to see how to add v4l2 to a C application, please check out the tutorial on [GCC][gcclink]
 
 
-# Installation<a name="installation"></a>
+# Installation
 
 On the command line run:
 ```bash
