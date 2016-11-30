@@ -26,6 +26,7 @@ As previously stated, a pipeline comprises of a series of elements. There are 3 
 
 Elements use Pads to communicate data to one another. Pads connect to one another and handle the data transfer between elements as well as the resolution of what format the data being transfered will have. An example of a simple pipeline is the following:
 
+![GStreamer pipe demo](img/GStreamer/gstdemopipe1.png)
 
 
 # Installation
