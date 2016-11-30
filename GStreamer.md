@@ -1,7 +1,7 @@
 [v4l2link]: Video4Linux
 [doclink]: https://gstreamer.freedesktop.org/documentation/index.html
 [plugindoc]: https://gstreamer.freedesktop.org/documentation/plugins.html
-[advgstlink]: wiki/GStreamer-Advanced
+[advgstlink]: GStreamer-Advanced
 
 # Introduction
 
