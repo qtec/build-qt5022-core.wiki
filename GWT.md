@@ -27,7 +27,7 @@ The following page will load:
 
 The camera interface is divided into tabs/pages which group certain functions together.
 
-![Interface Overview](img/Interface%20overview.png)
+![Interface Overview](img/gwt/Interface%20overview.png)
 Camera Interface Overview: highlighting the different areas of the interface
 
 ### Header area
@@ -58,7 +58,7 @@ Shows a live feed from the camera and has some built in functionality:
 
 - Color mapping bar: allows the user to enable color mapping of the image. It substitutes the existing colors with an “artificial” color encoding based on the pixel intensity (grayscale values). Areas with higher intensity will be reddish and lower intensities will be blueish (with orange, yellow, green and cyan in between). It can be used to highlight certain features in the images. It is possible to adjust the limit values (the minimum which will be blue and the maximum which will be red) manually or automatically (based on the image limits).
 
-![Color Mapping example](img/color%20map.png)
+![Color Mapping example](img/gwt/color%20map.png)
 Color Mapping example: Red and Blue values automatically adjusted based on the minimum and maximum pixel intensities of the image by using the "Get Range" button
 
 - Download button: allows saving a PPM file (uncompressed image format) of the image
@@ -66,7 +66,7 @@ Color Mapping example: Red and Blue values automatically adjusted based on the m
 
 - Channel mapping bar: allows the user to change the mapping of the different image channels (red, green and blue). Different channels can be for example isolated, if desired.
 
-![Channel Mapping: isolating blue channel](img/channel%20mapping%20blue.png)
+![Channel Mapping: isolating blue channel](img/gwt/channel%20mapping%20blue.png)
 Channel Mapping example: isolating the blue channel
 
 - Image manipulation bar: allows for some simple image manipulations
@@ -84,7 +84,7 @@ Channel Mapping example: isolating the blue channel
 
 Contrast Stretch: Off      |  Contrast Stretch: Extremes Cutoff
 :-------------------------:|:-------------------------:
-<img src="img/contrast%20strech%20off.png" width="100%" alt=Contrast Stretch: Off> | <img src="img/contrast%20strech%20extremes.png" width="100%" alt=Contrast Stretch: Extremes Cutoff>
+<img src="img/gwt/contrast%20strech%20off.png" width="100%" alt=Contrast Stretch: Off> | <img src="img/gwt/contrast%20strech%20extremes.png" width="100%" alt=Contrast Stretch: Extremes Cutoff>
 Contrast Stretch example: Without contrast stretching vs with "Extremes Cutoff" contrast stretching method
 
 - Histogram button: opens a histogram window
@@ -95,7 +95,7 @@ Contrast Stretch example: Without contrast stretching vs with "Extremes Cutoff" 
  - Information about peak value
  - The histogram box can be moved around freely
 
-![Histogram](img/histogram.png)
+![Histogram](img/gwt/histogram.png)
 Histogram example
 
 # Camera Features
@@ -151,7 +151,13 @@ Binning can currently only be performed by interacting directly with the relevan
 - Output Scaler: multiply each input pixel intensity by a value (in order to avoid saturation)
  - Range: from 0 to 32767, where 16384=1x (so 8192=0.5x and 32767=2x)
 
+![Binning controls](img/gwt/v4l2_params binning.png)
+Binning controls in [V4L Parameters Tab](GWT#v4l-parameters-tab)
+
 Note that in order for the binning to be accepted the image size must be first properly set using "Frame Width" and "Frame Height" through the Video4Linux interface.
+
+![Image Size controls](img/gwt/v4l2_params image size.png)
+Image Sizecontrols in [V4L Parameters Tab](GWT#v4l-parameters-tab)
 
 Note that cropping values are affected by binning. Therefore when setting binning it is necessary to start with a full image (whole sensor, no cropping), adjust the binning and then perform cropping as the last step
 
@@ -168,6 +174,10 @@ Setting binning to 3x2:
 - Make sure the image covers the whole sensor
  - Go to [Image Size Tab](GWT#image-size-tab)
      - click on the "Full sensor size" button
+
+![Before binning](img/gwt/before binning.png)
+Before binning: full image
+
 - Adjust the image size so that it fits with the desired binning
  - Go to [V4L Parameters Tab](GWT#v4l-parameters-tab)
      - divide Frame Width by the desired horizontal binning
@@ -178,13 +188,22 @@ Setting binning to 3x2:
      - set Vertical Binning to 2 (or otherwise desired value)
      - set Output Scaler to 16384/(horizontal_binning x vertical_binning) = 16384/(3 x 2) = 2731
          - this ensures that the pixels have in fact been averaged (we have divided their intensities by 6) so there should be no saturation (unless saturation was present in the original image)
+
+![3x2 binning, output_scaler=2731](img/gwt/binning3x2 output_scaler=2731.png)
+3x2 binning with output_scaler=2731 (note that the image light level is the same as before binning)
+
          - now the Output Scaler can be adjusted in order to result in the desired pixel intensity (higher values = brigther images)
              - in case case I have set it up to 4800
+
+![3x2 binning, output_scaler=4800](img/gwt/binning3x2 output_scaler=4800.png)
+3x2 binning with output_scaler=4800 (note that the image light level is higher now)
+
 - Now the cropping can be adjusted in [Image Size Tab](GWT#image-size-tab) if desired
 
-#### TODO
-
-add images
+Before Cropping      |  After Cropping
+:-------------------------:|:-------------------------:
+<img src="img/gwt/binning3x2%20before%20crop.png" width="100%" alt=3x2 binning, before cropping> | <img src="img/gwt/binning3x2%20after%20crop.png" width="100%" alt=3x2 binning, after cropping>
+Binning + Cropping : before cropping vs after cropping
 
 ## Trigger and Flash
 
