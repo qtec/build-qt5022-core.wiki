@@ -1,7 +1,8 @@
 [v4l2link]: Video4Linux
 [doclink]: https://gstreamer.freedesktop.org/documentation/index.html
 [plugindoc]: https://gstreamer.freedesktop.org/documentation/plugins.html
-[advgstlink]: [Advanced Gstreamer]
+[advgstlink]: wiki/GStreamer-Advanced
+
 # Introduction
 
 Taken from the GStreamer [main page](https://gstreamer.freedesktop.org/):
@@ -84,4 +85,4 @@ Whoa! that is a lot of information! The information for an element is similar to
 
 #For more information
 
-For a more detailed overview, frequently asked questions, tutorials and the developer manual, you should check the [official documentation][doclink]. If you feel like trying to write an element of your own, we suggest starting with the [Advanced GStreamer] Tutorial.
+For a more detailed overview, frequently asked questions, tutorials and the developer manual, you should check the [official documentation][doclink]. If you feel like trying to write an element of your own, we suggest starting with the [Advanced GStreamer Tutorial][advgstlink].
