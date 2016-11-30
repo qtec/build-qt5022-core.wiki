@@ -72,5 +72,5 @@ Setting up libc6-dbg (2.23-r0.17) ...
 After installing that package we get the following output, Where all the symbols of libc are resolved (no more 0x...)
 ![perf2](img/perf2.png)
 
-We can even get a more detailed view if we use the arrow keys to move to one of the items and press enter and select the option Annotate. That will show you the specific line where the time is consumed.
+We can even get a more detailed view if we use the arrow keys to move to one of the items and press enter and select the option Annotate. That will show you the specific assembly instruction where the time is consumed.
 ![perf3](img/perf3.png)
