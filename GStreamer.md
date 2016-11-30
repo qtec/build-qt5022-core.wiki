@@ -1,4 +1,5 @@
 [v4l2link]: Video4Linux
+[doclink]: https://gstreamer.freedesktop.org/documentation/index.html
 
 # Introduction
 
@@ -32,11 +33,6 @@ Elements use Pads to communicate data to one another. Pads connect to one anothe
 
 In the example we see 3 elements: The source is colored in red, the filter in green and the sink in blue. In this example we are capturing images using a source that can read from a [v4l2][v4l2link] device. The data is being output to X using a sink that handles image presentation via X. So what does the filter do? if we look at the data flow going in and out of the filter we see that there is information on the type of data being passed between the elements. In this case we will see that the format going into the filter is YUY2 and the output is BGRx. X expects data to be in xBGR, however the device in this case cannot produce data in that format. We need an element that will transform the data into the correct form for the sink to show it. For this reason we use a 'videoconvert' element. 
 
-The above example can be produced by running a single line in a linux terminal:
-
-```Bash
-gst-launch-1.0 v4l2src ! videoconvert ! ximagesink
-
 # Installation
 
 Installing GStreamer on Linux can be done using the package manager, in our case apt. All you need to do is:
@@ -58,4 +54,19 @@ These packages have a large range of elements that may not all be necessary for 
 
 # Command line tools
 
+GStreamer comes with a series of command line tools for aiding in developing multimedia applications. We will go over a couple:
+
 ## gst-launch
+
+This allows you to test different pipelines by passing a string representation of the target pipeline. The example show before was generated from the following command line:
+
+```Bash
+gst-launch-1.0 v4l2src device=/dev/qt5023_video1 ! videoconvert ! ximagesink
+```
+
+Elements are connected with exclamation marks ('!'), elements with spaces between each other are not connected. in the aboive example there is the additional string: `device=/dev/qt5023_video1`. Elements have properties that can change their behavior. Properties always follow the element they are affecting. In this case, we need the v4l2src to point to the correct device to perform video capture. In the QTec camera the pipeline was run on, that was at /dev/qt5023_video1. 
+
+
+
+
+For a more detailed overview, frequently asked questions, tutorials and the developer manual, you should check the [official documentation][doclink]
