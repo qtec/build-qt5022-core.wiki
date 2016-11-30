@@ -84,4 +84,4 @@ Whoa! that is a lot of information! The information for an element is similar to
 
 #For more information
 
-For a more detailed overview, frequently asked questions, tutorials and the developer manual, you should check the [official documentation][doclink]. If you feel like trying to write an element of your own, we suggest starting with the [Advanced GStreamer Tutorial][[advgstlink]]
+For a more detailed overview, frequently asked questions, tutorials and the developer manual, you should check the [official documentation][doclink]. If you feel like trying to write an element of your own, we suggest starting with the [Advanced GStreamer] Tutorial.
