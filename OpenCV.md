@@ -24,3 +24,65 @@ From the official [OpenCV](http://opencv.org) page:
  - [Official C++ Cheat Sheet](http://docs.opencv.org/3.0-last-rst/opencv_cheatsheet.pdf)
  - [Official Python Tutorials](http://docs.opencv.org/3.0-beta/doc/py_tutorials/py_tutorials.html)
  - [Official Tutorials YouTube channel](https://www.youtube.com/user/OpenCVTutorials)
+
+# Usage
+
+The cameras come with the OpenCV packages pre-installed (v3.1).
+
+## Python
+
+The easiest way to use OpenCV is through the Python interface.
+
+Start by either:
+- Loading a saved image using `cv2.imread()`:
+
+```
+import cv2
+img = cv2.imread('test_img.jpg')
+```
+
+- Or reading an image from the Video4Linux interface using the [python v4l2wrapper](https://github.com/qtec/build-qt5022-core/wiki/Video4Linux#capture-an-image-) function `wrapper.capture()`:
+
+```
+import v4l2
+from v4l2wrapper import create_device_wrapper
+wrapper = create_device_wrapper()
+img = wrapper.capture()
+```
+
+Now you can apply any desired mage processing functions, for example thresholding (note that thresholding requires greyscale images as input):
+
+`ret,thresh1 = cv2.threshold(img,127,255,cv2.THRESH_BINARY)`
+
+Note: remember to import the necessary packages if you have not done so already:
+`import cv2`
+
+Finally the result can be seen using `cv2.imshow()`:
+```
+cv2.imshow('threshold', thresh1 )
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+## C++
+
+It is also possible to use OpenCV from the C++ interface.
+
+Start by either:
+- Loading a saved image using `cv::imread()`:
+
+```
+#include "opencv2/highgui/highgui.hpp"
+#include <stdlib.h>
+#include <stdio.h>
+
+using namespace cv;
+
+src = imread("test_img.jpg", IMREAD_UNCHANGED );
+```
+
+- Or reading an image from the Video4Linux interface using the [python v4l2wrapper](https://github.com/qtec/build-qt5022-core/wiki/Video4Linux#capture-an-image-) function `wrapper.capture()`:
+
+
+
+```
