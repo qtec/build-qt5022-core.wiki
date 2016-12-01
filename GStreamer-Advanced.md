@@ -8,6 +8,11 @@ Before going into this tutorial we would suggest to at least take a look at the 
 In this tutorial we will develop a simple element for printing out the timestamps of buffers using python for fast development. You will require:
 * A setup that can run GStreamer in python
 * Some basic knowledge of GStreamer, concepts and basic application/element concepts.
+* Make sure the GStreamer GObject Introspection overrides are installed:
+```
+apt-get update
+apt-get install python-gst-1.0
+```
 
 # Application code
 
