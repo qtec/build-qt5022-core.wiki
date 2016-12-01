@@ -1,6 +1,7 @@
 [gstlink]: GStreamer
 [malinglistslink]: https://gstreamer.freedesktop.org/lists/
 [pgidoc]: https://lazka.github.io/pgi-docs/
+[overridessource]: https://github.com/lubosz/gst-python/blob/f42ea5b6388d144ab9b281f0822e53537e163e44/gi/overrides/gstmodule.c#L208
 # Introduction
 
 Before going into this tutorial we would suggest to at least take a look at the official documentation and try using the basic tools described in the [GStreamer introduction][gstlink]. Also, before developing make sure that there is nothing already out there that can do what you need! there are many elements and it may be that you overlooked an element that does what you need. You can always ask questions on the [mailing list][malinglistslink] or on irc.
@@ -13,7 +14,7 @@ In this tutorial we will develop a simple element for printing out the timestamp
 apt-get update
 apt-get install python-gst-1.0
 ```
-* Access to the [PGI documentation][pgidoc]
+* Access to the [Python GI API Reference][pgidoc]
 
 # Application code
 
@@ -115,5 +116,5 @@ init()
 To get the element to load you need to import the module in the application. Then changing `Gst.parse_launch` to 
 'videotestsrc ! timestamper ! ximagesink' should launch the same x window. You should see 'Transform_ip' messages on the console. 
 
-This is more obfuscated. 'do_transform_ip' is part of the [PyGI documentation][pgidoc], so there is no surprise here.
+This is more obfuscated. 'do_transform_ip' is part of the [PyGI documentation][pgidoc], so there is no surprise here. Byt what about `__gstmetadata__` and `__gsttemplates__`? The Py GI overrides uses these variables to load the GstElement metadata and pad templates. Unfortunately there is no real documentation on these, only the [source code][overridessource]. `__gstmetadata__` expects 4 strings and is equivalent to the 
 
