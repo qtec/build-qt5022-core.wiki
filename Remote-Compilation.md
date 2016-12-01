@@ -123,4 +123,4 @@ x86_64-poky-linux-gcc  -m64 -march=btver1 -mtune=btver1 --sysroot=/opt/poky-qtec
 
 ## Eclipse development and Extensible SDK
 
-We can also use an Eclipse plugin 
+Yocto SDK also provides an Eclipse Plugin and and extensible SDK, in which you can add libraries that don't make part of the standard image. Check out the [official documentation](http://www.yoctoproject.org/docs/2.1.2/sdk-manual/sdk-manual.html) for more information.
