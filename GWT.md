@@ -479,12 +479,47 @@ See [IMPORTANT](gwt#important) under [Tabs/Pages](gwt#tabs/pages) of the [Interf
 
 ## Utilities
 
-### Under Construction
+Contains some help tools.
 
 ### Focus Adjustment
 
-#### Under Construction
+Present as a sub-menu of "Utilities".
+
+Can be used in order to aid manual focus adjustment.
+
+It is made of an [Image Viewer](GWT#image-viewer-area) and a control area.
+
+The image viewer contains the camera image and an overlayed red rectangle.
+This rectangle defines a measuring area in the image.
+The size and position of the measuring area can be adjusted by using the "Box Controls" collapsible panel.
+
+This measuring area is used in order to calculate sharpness, which can be used to determine the focus level.
+The sharpness measurement is based on contrast, therefore it is important to use a proper target (one with "sharp" features, fx text).
+
+The measured sharpness is used to populate the table present in the control area as well a "moving" graph, which aids into knowing when maximum focus has been obtained (since the sharpness measurement is a relative one, dependent on the used target as well as the amount of light present).
+
+#### Example
+
+- Starting with an image which is out of focus
+ - Make sure to place an appropriate target inside the measuring box (fx text)
+
+![Focus Adjustment, out of focus](img/gwt/focus adjustment, out of focus.png)
+Focus Adjustment: out of focus
+
+- Now slowly start adjusting the focus manually on the lens while observing the graph in the control area
+ - Once the graph peaks and falls a bit again you know the maximum focus level
+ - Now move the focus ring slowly back until you reach the maximum focus value again
+
+- The camera is now in focus (for the used distance)
+
+![Focus Adjustment, in focus](img/gwt/focus adjustment, in focus.png)
+Focus Adjustment: in focus
 
 ### Lens calculator
 
-#### Under Construction
+Tool which can help calculate the camera physical setup (mounting height, field of view [FOV] and resolution [px/mm]) based on the used sensor and focal length.
+
+One of the 3 parameters (mounting height, field of view [FOV] and resolution [px/mm]) is fixed and the other 2 automatically calculated.
+
+![Lens Calculator](img/gwt/lens calculator.png)
+Lens Calculator: calculated the field of view (FOV) and resolution based on mounting height
