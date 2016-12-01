@@ -162,3 +162,5 @@ qv4l2: A QT v4l2 control panel application that is targeted to be compliant to t
 v4l2-ctl: A tool for controlling v4l2 controls from the cmdline. Can help when you want to see what controls are available and to test if controls are working across the raw interface. 
 
 For more information on the package and tools you can go [here][v4lutilspage].
+
+As a final note, remember that the QTec camera device driver is exposed under /dev with the name qt5023_video{number}. So you should always target this for your video applications.
