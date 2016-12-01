@@ -81,8 +81,8 @@ from gi.repository import Gst, GObject, GstBase
 Gst.init(None)
 
 class GstTimestamp(GstBase.BaseTransform):
-  __gstmetadata__ = ('timestamper', 'Timestamper',
-                     'Timestamp printer', '<Authror name>')
+  __gstmetadata__ = ('longname', 'classification',
+                     'description', 'author')
 
   __gsttemplates__ = (Gst.PadTemplate.new("src",
                                            Gst.PadDirection.SRC,
