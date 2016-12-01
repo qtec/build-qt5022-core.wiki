@@ -12,7 +12,7 @@ In this tutorial we will develop a simple element for printing out the timestamp
 * Make sure the GStreamer GObject Introspection overrides are installed:
 ```
 apt-get update
-apt-get install python-gst-1.0
+apt-get install python3-gst-1.0
 ```
 * Access to the [Python GI API Reference][pgidoc]
 
@@ -83,8 +83,8 @@ from gi.repository import Gst, GObject, GstBase
 Gst.init(None)
 
 class GstTimestamp(GstBase.BaseTransform):
-  __gstmetadata__ = ('longname', 'classification',
-                     'description', 'author')
+  __gstmetadata__ = ('<longname>', '<classification>',
+                     '<description>', '<author>')
 
   __gsttemplates__ = (Gst.PadTemplate.new("src",
                                            Gst.PadDirection.SRC,
@@ -114,7 +114,49 @@ def init():
 init()
 ```
 To get the element to load you need to import the module in the application. Then changing `Gst.parse_launch` to 
-'videotestsrc ! timestamper ! ximagesink' should launch the same x window. You should see 'Transform_ip' messages on the console. 
+'videotestsrc ! timestamper ! ximagesink' should launch the same x window. You should see the buffer timestamp messages on the console. 
 
-This is more obfuscated. 'do_transform_ip' is part of the [PyGI documentation][pgidoc], so there is no surprise here. But what about `__gstmetadata__` and `__gsttemplates__`? The Py GI overrides uses these variables to load the GstElement metadata and pad templates. Unfortunately there is no real documentation on these, only the [source code][overridessource]. `__gstmetadata__` expects 4 strings and is equivalent to the `gst_element_class_set_metadata` function in c. `__gsttemplates__` is a tuple containing all the GstPadTemplate definitions. Finally the, printing 
+This is more obfuscated. 'do_transform_ip' is part of the [PyGI documentation][pgidoc], so there is no surprise here. The messages being print are also simple to comprehend and using documented functions. But what about `__gstmetadata__` and `__gsttemplates__`? The Py GI overrides uses these variables to load the GstElement metadata and pad templates. Unfortunately there is no real documentation on these, only the [source code][overridessource]. `__gstmetadata__` expects 4 strings and is equivalent to the `gst_element_class_set_metadata` function in c. `__gsttemplates__` is a tuple containing all the GstPadTemplate definitions.
 
+And what about auto detecting the element for applications like gst-launch? lets change the plugin code a bit:
+
+```Python
+import gi
+gi.require_version('Gst', '1.0')
+gi.require_version('GstBase', '1.0')
+
+from gi.repository import Gst, GObject, GstBase
+Gst.init(None)
+
+class GstTimestamp(GstBase.BaseTransform):
+  __gstmetadata__ = ('longname', 'classification',
+                     'description', 'author')
+
+  __gsttemplates__ = (Gst.PadTemplate.new("src",
+                                           Gst.PadDirection.SRC,
+                                           Gst.PadPresence.ALWAYS,
+                                           Gst.Caps.new_any()),
+                      Gst.PadTemplate.new("sink",
+                                           Gst.PadDirection.SINK,
+                                           Gst.PadPresence.ALWAYS,
+                                           Gst.Caps.new_any()))
+
+  def do_transform_ip(self, buffer):
+    print("timestamp(buffer):%s" % (Gst.TIME_ARGS(buffer.pts)))
+    return Gst.FlowReturn.OK
+
+GObject.type_register(GstTimestamp)
+__gstelementfactory__ = ("timestamper", Gst.Rank.NONE, GstTimestamp)
+```
+
+We removed the last couple of functions and replaced them with a type registration and an variable declaration. The type registration was happening in the `plugin_init` function before, so that shouldn't come as a surprise. The second line is another standard variable that the element registration code looks for. In this case it corresponds to a call of `gst_element_register`. However, if you do gst-inspect, you will see that the plugin isn't detected. We need to add it to a folder that the gstremer registry will look into for detecting new elements. In Linux there is an enviromental variable that handles this: GST_PLUGIN_PATH. So assuming that the module is under a folder called 'plugins' in your current directory you can do:
+
+```Bash
+GST_PLUGIN_PATH=$PWD/plugins gst-inspect-1.0
+```
+
+And now the plugin should be listed.
+
+# Conclusion
+
+Developing elements in python3 using GStreamer is a simple task as long as we are aware of certain caveats. This also shows one of the downsides of making python based elements: There are some features that do not get interpreted well via the GObject introspection. However, especially for rapid development, this can prove a powerful solution.
