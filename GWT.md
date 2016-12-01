@@ -280,7 +280,7 @@ This allows for very fast image manipulation. This interface is referred to as X
 
 There are 3 types of image transformation currently available: pixel re-mapping, gain mapping and colorspace transformation.
 
-Note that this is quite advanced functionality.
+Note that this functionality is targeted to very advanced users.
 
 ### Xform Gain Map
 
