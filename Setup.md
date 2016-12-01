@@ -48,7 +48,7 @@ Watch this video:
 
 1. Connect an Ethernet cable with access to the Internet to ETH-A 
 1. Connect the power supply on the right (PWR) socket.
-1. The camera with obtain an IP via DHCP
+1. The camera will obtain an IP via DHCP
 
 > Please note that the Ethernet cable must be connected to the camera **before** the camera is powered. Once the camera has booted you can obtain the camera IP running the command ifconfig
 
