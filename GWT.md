@@ -348,7 +348,11 @@ Lastly note that the xform gain device is write-only, it is not possible to read
 
 ##### Xform Gain Generator
 
-Tool for generating a xform gain map that "corrects" a given input image.
+Tool for generating a xform gain map that "corrects" a given input image. You can install it by running
+
+```
+apt-get install xform-tools
+```
 
 It basically "inverts" the input image in order to generate the gain mapping that will result in uniform pixel intensity.
 
@@ -356,13 +360,10 @@ In practice it takes care of a lot of details like finding the optimal scale and
 
 It analyzes the input image measuring some metrics (min, max, avg, stddev, ratio) and tries to raise all pixel to the intensity of the max pixel. 
 
-`./xform-gain-generator [-o offset] [-s scale] ref_img out_file [result_img]`
+`xform-gain-generator [-o offset] [-s scale] ref_img out_file [result_img]`
 
 Remember to use white balanced images which are not over saturated. 
 
-###### TODO: move to the open repo:
-
-http://git.qtec.com/?p=components/test-tools.git;a=blob;f=apps-v4l2/xform-gain-generator.c;h=347c2fe11e3c9e31444313dcb934ee4b1b615c65;hb=refs/heads/xform_gain
 
 ### Xform Distortion Map
 
