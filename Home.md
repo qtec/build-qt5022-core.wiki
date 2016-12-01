@@ -13,6 +13,7 @@ This is a collection of tutorials that will show you how start using a Qtechnolo
 5. [[OpenCV]]
 6. [[GStreamer]]
 1. [[GStreamer Advanced]]
+1. [[OpenCL]]
 7. [[Local Compilation]]
 8. [[Profiling]]
 9. [[Remote Compilation]]
