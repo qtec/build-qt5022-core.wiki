@@ -73,5 +73,37 @@ There is nothing out of the ordinary here. A simple videotestsource/ximagesink p
 Now time for the element code:
 
 ```Python
+import gi
+gi.require_version('Gst', '1.0')
+gi.require_version('GstBase', '1.0')
 
+from gi.repository import Gst, GObject, GstBase
+Gst.init(None)
+
+class GstTimestamp(GstBase.BaseTransform):
+  __gstmetadata__ = ('timestamper', 'Timestamper',
+                     'Timestamp printer', '<Authror name>')
+
+  __gsttemplates__ = (Gst.PadTemplate.new("src",
+                                           Gst.PadDirection.SRC,
+                                           Gst.PadPresence.ALWAYS,
+                                           Gst.Caps.new_any()),
+                      Gst.PadTemplate.new("sink",
+                                           Gst.PadDirection.SINK,
+                                           Gst.PadPresence.ALWAYS,
+                                           Gst.Caps.new_any()))
+
+def plugin_init(plugin):
+    Gst.Element.register(plugin, 'timestamper', 0,
+                         GObject.type_register(GstTimestamp))
+    return True
+
+def init():
+  version = Gst.version()
+  Gst.Plugin.register_static(
+      version[0], version[1], 'timestamper', 'Timestamper',
+      plugin_init, '1.0', 'GPL', 'timestamper',
+      'plugins-demo', 'demo')
+
+init()
 ```
