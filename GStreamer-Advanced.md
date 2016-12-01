@@ -9,7 +9,7 @@ In this tutorial we will develop a simple element for printing out the timestamp
 * A setup that can run GStreamer in python
 * Some basic knowledge of GStreamer, concepts and basic application/element concepts.
 
-# Step 1: Application code
+# Application code
 
 Before starting with developing an element we will need an application pipeline to run it in:
 
@@ -60,4 +60,13 @@ def main():
 
 if __name__ == '__main__':
   main()
+```
+There is nothing out of the ordinary here. A simple videotestsource/ximagesink pipeline with some bindings to buss messages and handling keyboard interrupts. add the above code in a .py file and give it a try. You may ask 'why not use gst-launch?' gst-launch requires that you perform correct registration of elements. We don't want to have to go into handling OS specific details on how GStreamer detects and loads elements. We want to focus on developing an actual element before publishing it. So for now we will manually register the element and worry about distribution later.
+
+# Python element template
+
+Now time for the element code:
+
+```Python
+
 ```
