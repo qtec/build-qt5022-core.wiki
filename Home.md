@@ -1,6 +1,6 @@
 Hi!
 
-This is a collection of tutorials that will show you how start using a Qtechnology.
+This is a collection of tutorials that will show you how start using a Qtechnology Camera.
 
 ## Table of contents
 
