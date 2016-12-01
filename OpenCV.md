@@ -55,11 +55,15 @@ Now you can apply any desired mage processing functions, for example thresholdin
 `ret,thresh = cv2.threshold(img,127,255,cv2.THRESH_BINARY)`
 
 Note: remember to import the necessary packages if you have not done so already:
-`import cv2`
+
+```
+import cv2
+```
 
 Finally the result can be seen using `cv2.imshow()`:
+
 ```
-cv2.imshow('threshold', thresh )
+cv2.imshow('thresholded image', thresh )
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
@@ -87,6 +91,7 @@ Mat img = imread("test_img.jpg", IMREAD_UNCHANGED );
 Now you can apply any desired mage processing functions, for example thresholding (note that thresholding requires greyscale images as input):
 
 Note: remember to include the necessary headers if you have not done so already:
+
 ```
 #include "opencv2/imgproc/imgproc.hpp"
 ```
@@ -98,12 +103,13 @@ threshold( img, thres, 127, 255, THRESH_BINARY );
 
 Finally the result can be seen using `cv::imshow()`:
 Note: remember to include the necessary headers if you have not done so already:
+
 ```
 #include "opencv2/highgui/highgui.hpp"
 ```
 
 ```
-namedWindow( window_name, WINDOW_AUTOSIZE );
-imshow( window_name, dst );
+namedWindow( "thresholded image", WINDOW_AUTOSIZE );
+imshow( "thresholded image", thres);
 waitKey(0);
 ```
