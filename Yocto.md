@@ -35,5 +35,19 @@ tmp/deploy/images/qt5022-fglrx/bootx64.efi
 
 * Copy the three files to a folder and follow the instructions on [[Restore Factory Settings]] to generate a bootable media
 
+## Using the Qtec layer
+
+We provide a [Yocto layer](https://github.com/qtec/meta-qtec-core) with all the kernel drivers, libraries and applications needed to use the camera. This layer may be used in combination with other [layers](https://layers.openembedded.org/layerindex/branch/master/layers/) to extend the capability of the camera
+
+## Security Updates
+
+The reference distro is provided as a starting point for your projects. We discourage its use on the field unless you actively apply all the security updates from meta-oe and yocto project.
+
+## Documentation and support
+
+Yocto project is extensively documented on [their website](https://www.yoctoproject.org/yoctoproject/krogoth-2), including a [quickstart guide](http://www.yoctoproject.org/docs/2.1.2/yocto-project-qs/yocto-project-qs.html).
+
+If you need support there is a number of [organisations](https://www.yoctoproject.org/ecosystem/supporting-organizations) that can help you. In particular, we can recommend [Mentor Graphics](https://www.mentor.com/). On this [webinar](https://www.mentor.com/embedded-software/events/developing-an-industrial-machine-vision-application-using-mentor-embedded-linux-on-amd-r-series-soc-with-qtechnology-cameras) you can see our cameras running  running [Mentor Embedded Linux](https://www.mentor.com/embedded-software/linux/). Contact them for more information.
+
 
 
