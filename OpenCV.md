@@ -78,11 +78,18 @@ Start by either:
 
 using namespace cv;
 
-src = imread("test_img.jpg", IMREAD_UNCHANGED );
+Mat src = imread("test_img.jpg", IMREAD_UNCHANGED );
 ```
 
-- Or reading an image from the Video4Linux interface using the [python v4l2wrapper](https://github.com/qtec/build-qt5022-core/wiki/Video4Linux#capture-an-image-) function `wrapper.capture()`:
+- Or reading an image from the [Video4Linux](Video4Linux) interface
+ - See [Video4Linux video capture example](https://www.linuxtv.org/downloads/v4l-dvb-apis-new/uapi/v4l/capture.c.html) on how to acquire images
 
+Now you can apply any desired mage processing functions, for example thresholding (note that thresholding requires greyscale images as input):
 
+```threshold( src, dst, threshold_value, max_BINARY_value,threshold_type );`
 
+```
+namedWindow( window_name, WINDOW_AUTOSIZE );
+imshow( window_name, dst );
+waitKey(0);
 ```
