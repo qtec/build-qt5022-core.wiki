@@ -292,7 +292,7 @@ It consists of a per-pixel 8-bit gain (0-255 = 0-1x) plus a general (not per-pix
 
 #### Usage
 
-A generated gain map file (of size 8bit*img_width*img_height) with the per-pixel gain values must be copied into the xform gain device.
+A generated gain map file (of size 8-bit x img_width x img_height) with the per-pixel gain values must be copied into the xform gain device.
 
 - Command line:
 
@@ -376,7 +376,7 @@ Note however that there is a limit to how much the pixels can be moved (it is no
 
 Fx: buffer size of 94208 and a image width of 1024 give of 92 lines of buffer. But since the first and last lines can't be used (they are being written into) we end up with 90 lines of buffer.
 
-Moreover there is also a constrain in how much the pixels can move in relation to the previous pixel: [x-4, x+3] and [y-4, y+3] (necessary for memory optimization).
+Moreover there is also a constrain (necessary for memory optimization) in how much the pixels can move in relation to the previous pixel: [x-4, x+3] and [y-4, y+3].
 
 Fx: if pixel (x=5,y=10) of the resulting image was built using pixel (x=20.3,y=30.7) of the original image, the pixel (x=6,y=10) of the resulting image must come from the region ([x=20.3-4, x=20.3+3],[y=30.7-4, y=30.7+3]) of the original image (so we can't do completely random images).
 
@@ -390,7 +390,7 @@ The xform dist also allows for down-scaling. This can be done by telling the xfo
 
 #### Usage
 
-A generated distortion map file (of size 2*32bit*img_width*img_height) containing each pixel coordinates must be copied into the xform dist device.
+A generated distortion map file (of size 2 x 32-bit x img_width x img_height) containing each pixel coordinates must be copied into the xform dist device.
 
 - Command Line:
 
@@ -441,6 +441,10 @@ Lastly note that the xform dist device is write-only, it is not possible to read
 ##### Xform Distortion Map Generation
 
 Under Construction
+
+###### Distortion Map format
+
+2 x 32-bit (16.16) for x and y coordinates
 
 ### Xform Colorspace
 
