@@ -86,7 +86,7 @@ ricardo@neopili:/tmp$ ./hello
 bash: ./hello: No such file or directory
 ```
 
-We need to copy the file to the camera via ssh and execute it ther
+We need to copy the file to the camera via ssh and execute it there
 ```
 ricardo@neopili:/tmp$ scp hello root@10.100.10.100:
 hello                                                       100%   13KB   3.6MB/s   00:00 
@@ -94,3 +94,33 @@ ricardo@neopili:/tmp$ ssh qtec@10.100.10.100
 qt5022-fglrx:~$ ./hello 
 Hello Camera!
 ```
+
+## Using libraries
+
+All the libraries installed by default on our image are also available on the sdk, so you can make use of them automatically.
+
+Check out this Makefile for an OpenCV app:
+
+```make
+TARGETS = cv
+
+CFLAGS += $(pkg-config --cflags opencv)
+LIBS += $(pkg-config --libs opencv)
+
+all: ${TARGETS}
+
+clean:
+	${RM} ${TARGETS} core *.o
+```
+
+and how it is executed:
+
+```
+ricardo@neopili:/tmp$ make
+x86_64-poky-linux-gcc  -m64 -march=btver1 -mtune=btver1 --sysroot=/opt/poky-qtec/2.1.1/sysroots/bobcat_64-poky-linux  -O2 -pipe -g -feliminate-unused-debug-types -fdebug-prefix-map=/var/lib/jenkins/workspace/qt5022-fglrx-github/build/tmp/work/x86_64-nativesdk-pokysdk-linux/meta-environment-qt5022-fglrx/1.0-r8=/usr/src/debug/meta-environment-qt5022-fglrx/1.0-r8 -fdebug-prefix-map=/var/lib/jenkins/workspace/qt5022-fglrx-github/build/tmp/sysroots/x86_64-linux= -fdebug-prefix-map=/var/lib/jenkins/workspace/qt5022-fglrx-github/build/tmp/sysroots/x86_64-nativesdk-pokysdk-linux=    -Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed  cv.c   -o cv
+
+```
+
+## Eclipse development and Extensible SDK
+
+We can also use an Eclipse plugin 
