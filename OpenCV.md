@@ -88,6 +88,8 @@ Now you can apply any desired mage processing functions, for example thresholdin
 
 Note: remember to include the necessary headers if you have not done so already:
 ```
+#include "opencv2/imgproc/imgproc.hpp"
+```
 
 ```
 Mat thres;
@@ -95,6 +97,11 @@ threshold( img, thres, 127, 255, THRESH_BINARY );
 ```
 
 Finally the result can be seen using `cv::imshow()`:
+Note: remember to include the necessary headers if you have not done so already:
+```
+#include "opencv2/highgui/highgui.hpp"
+```
+
 ```
 namedWindow( window_name, WINDOW_AUTOSIZE );
 imshow( window_name, dst );
