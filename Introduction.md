@@ -11,14 +11,13 @@ Our cameras are divided in two main components.
 
 The head contains the imaging sensor and the lens mount
 
-The body contains the all the computing elements: FPGA, APU and (an optional) discrete GPU.
+The body contains all the computing elements: FPGA, APU and (an optional) discrete GPU.
 
 ## Industrial
 
-Our cameras have been designed to work under the toughest conditions:
+Our cameras have been designed to work under tough conditions:
 
-- [Newtec](http://newtec.com) use our cameras 24 hours a day and 365 days per year to grade vegetables at a rate of 40 tons per hour. Check out this [video](https://www.youtube.com/watch?v=OSEC_bq9KjI) and product [page](https://www.newtec.com/machines/optical-sorting-machines/potatoes).
-- They are also used to grade fish at high seas
+- [Newtec](http://newtec.com) use our cameras 24 hours a day and 365 days per year to grade vegetables at a rate of 40 tons per hour.
 - Or to do some basic science with our hyperspectral sensors, Check out [this](https://www.linkedin.com/pulse/finding-eatable-jelly-beans-using-hyperspectral-friday-j%C3%B8rgensen?trk=prof-post) or [this](https://www.linkedin.com/pulse/possible-see-through-cola-bjarke-j%C3%B8rgensen?trk=prof-post) articles for some examples.
 
 ## Complete Open Source
