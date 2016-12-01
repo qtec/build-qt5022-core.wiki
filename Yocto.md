@@ -25,7 +25,7 @@ source oe-init-build-env
 bitbake qtec-core-dev-image
 ```
 
-* After some hours of build later the following files will be generated:
+* After some hours of build the following files will be generated:
 
 ```
 tmp/deploy/images/qt5022-fglrx/qtec-core-dev-image-qt5022-fglrx.tar.gz
