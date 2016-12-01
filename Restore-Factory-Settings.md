@@ -1,4 +1,4 @@
-# Rectore factory Settings
+# Restore factory Settings
 
 The camera can be restored with the original image following this steps. You are going to need:
 
