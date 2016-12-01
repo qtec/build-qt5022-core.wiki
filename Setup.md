@@ -60,6 +60,6 @@ Watch this video:
 
 ### Backside connections
 
-1.  Backside
-![Backside](img/back.pngJPG)
+1.  Backside and M12 connections
+![Backside](img/back.png)
 
