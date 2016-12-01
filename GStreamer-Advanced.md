@@ -93,6 +93,10 @@ class GstTimestamp(GstBase.BaseTransform):
                                            Gst.PadPresence.ALWAYS,
                                            Gst.Caps.new_any()))
 
+  def do_transform_ip(self, buffer):
+    print ("Transform_ip")
+    return Gst.FlowReturn.OK
+
 def plugin_init(plugin):
     Gst.Element.register(plugin, 'timestamper', 0,
                          GObject.type_register(GstTimestamp))
@@ -107,3 +111,8 @@ def init():
 
 init()
 ```
+To get the element to load you need to import the module in the application. Then changing `Gst.parse_launch` to 
+'videotestsrc ! timestamper ! ximagesink' should launch the same x window. You shou
+
+
+https://lazka.github.io/pgi-docs/
