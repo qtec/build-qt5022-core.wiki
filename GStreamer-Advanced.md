@@ -1,6 +1,6 @@
 [gstlink]: GStreamer
 [malinglistslink]: https://gstreamer.freedesktop.org/lists/
-
+[pgidoc]: https://lazka.github.io/pgi-docs/
 # Introduction
 
 Before going into this tutorial we would suggest to at least take a look at the official documentation and try using the basic tools described in the [GStreamer introduction][gstlink]. Also, before developing make sure that there is nothing already out there that can do what you need! there are many elements and it may be that you overlooked an element that does what you need. You can always ask questions on the [mailing list][malinglistslink] or on irc.
@@ -13,6 +13,7 @@ In this tutorial we will develop a simple element for printing out the timestamp
 apt-get update
 apt-get install python-gst-1.0
 ```
+* Access to the [PGI documentation][pgidoc]
 
 # Application code
 
@@ -112,7 +113,7 @@ def init():
 init()
 ```
 To get the element to load you need to import the module in the application. Then changing `Gst.parse_launch` to 
-'videotestsrc ! timestamper ! ximagesink' should launch the same x window. You shou
+'videotestsrc ! timestamper ! ximagesink' should launch the same x window. You should see 'Transform_ip' messages on the console. 
 
+This is more obfuscated. 'do_transform_ip' is part of the [PyGI documentation][pgidoc], so there is no surprise here.
 
-https://lazka.github.io/pgi-docs/
