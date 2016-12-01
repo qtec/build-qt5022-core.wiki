@@ -80,9 +80,7 @@ Start by either:
 #include <stdlib.h>
 #include <stdio.h>
 
-using namespace cv;
-
-Mat img = imread("test_img.jpg", IMREAD_UNCHANGED );
+cv::Mat img = cv::imread("test_img.jpg", cv::IMREAD_UNCHANGED );
 ```
 
 - Or reading an image from the [Video4Linux](Video4Linux) interface
@@ -97,8 +95,8 @@ Note: remember to include the necessary headers if you have not done so already:
 ```
 
 ```
-Mat thres;
-threshold( img, thres, 127, 255, THRESH_BINARY );
+cv::Mat thres;
+cv::threshold( img, thres, 127, 255, cv::THRESH_BINARY );
 ```
 
 Finally the result can be seen using `cv::imshow()`:
@@ -109,7 +107,7 @@ Note: remember to include the necessary headers if you have not done so already:
 ```
 
 ```
-namedWindow( "thresholded image", WINDOW_AUTOSIZE );
-imshow( "thresholded image", thres);
-waitKey(0);
+cv::namedWindow( "thresholded image", cv::WINDOW_AUTOSIZE );
+cv::imshow( "thresholded image", thres);
+cv::waitKey(0);
 ```
