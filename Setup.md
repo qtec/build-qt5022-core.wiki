@@ -4,7 +4,7 @@ To start using your camera all you need is:
 
 * Qtechnology Camera with your preferred head
 * Bootable media (CFAST, USB stick...) with our Reference Distribution.
-* Power supply (**only use a Power Supply provided by Qtechnology or your camera can be severely damaged**)
+* Power supply (**24VDC min. 45W or 65W if using Discrete GPU**)
 * USB Mouse and Keyboard (for local use)
 * Mini Display Port to HDMI/DVI connector ... (must be an **active** converter, please contact us for a list of tested converters).
 * Ethernet cable (for remote use)
@@ -48,7 +48,7 @@ Watch this video:
 
 1. Connect an Ethernet cable with access to the Internet to ETH-A 
 1. Connect the power supply on the right (PWR) socket.
-1. The camera with obtain an IP via DHCP
+1. The camera will obtain an IP via DHCP
 
 > Please note that the Ethernet cable must be connected to the camera **before** the camera is powered. Once the camera has booted you can obtain the camera IP running the command ifconfig
 
@@ -58,5 +58,8 @@ Watch this video:
 1. Connect the power supply on the right (PWR) socket.
 1. The camera can be accessed on the IP 10.100.10.100
 
+## Backside connections
 
+1.  Backside and M12 connections
+![Backside](img/back.png)
 

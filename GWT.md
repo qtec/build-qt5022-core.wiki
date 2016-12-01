@@ -48,7 +48,7 @@ As mentioned before the different tabs/pages group certain functions together.
 They are meant to provide an easier interface for adjusting different camera parameters (instead of having to operate directly on [Video4Linux](Video4Linux) controls/settings).
 
 Most of the tabs/pages available have a similar layout:
-- An image viewer area to the left: showing a live stream from the camera
+- An [Image Viewer](GWT#image-viewer-area) area to the left: showing a live stream from the camera
 - And a control panel to the right: where different camera settings can be adjusted (the available controls depend on the chosen tab)
 
 #### IMPORTANT
@@ -58,8 +58,8 @@ Therefore if multiple tabs are open simultaneously the changes made to video4lin
 
 Also note that the [Video4Linux](Video4Linux) standard dictates that a capturing video device can only be opened by one process at a time.
 The GWT camera interface handles this restriction on the server level, allowing several tabs to be open simultaneously (simultaneously streaming images).
-However outside applications (user applications) won't be able to read frames out of the video device while any tab with a "image viewer" is opened (since it claims the video device).
-The camera interface will release the video device a short time (~5 seconds timeout) after the last browser window with a "image viewer" is closed.
+However outside applications (user applications) won't be able to read frames out of the video device while any tab with a [Image Viewer](GWT#image-viewer-area) is opened (since it claims the video device).
+The camera interface will release the video device a short time (~5 seconds timeout) after the last browser window with a [Image Viewer](GWT#image-viewer-area) is closed.
 
 ### Image Viewer Area
 
@@ -275,7 +275,190 @@ Camera back plate
 
 ## Xform
 
-TODO
+Qtec cameras also offer an interface which allow for having image transformation kernels implemented directly in the internal FPGA.
+This allows for very fast image manipulation. This interface is referred to as Xform.
+
+There are 3 types of image transformation currently available: pixel re-mapping, gain mapping and colorspace transformation.
+
+Note that this functionality is targeted to very advanced users.
+
+### Xform Gain Map
+
+A simple image transformation where a per-pixel gain is applied in the FPGA, after the image was read from the sensor, and before it is available to the application.
+
+It consists of a per-pixel 8-bit gain (0-255 = 0-1x) plus a general (not per-pixel) 8-bit offset (0-255 = 0-1x) and a extra multiplier (not per-pixel) (4.12 format => 0-262144 = 0-16x, where 16384 = 1x) which is applied to gain+offset.
+
+`final_pixel_intensity[x,y] = original_pixel_intensity[x,y] * (gain_map[x,y] + offset) * Multiplier`
+
+#### Usage
+
+A generated gain map file (of size 8bit*img_width*img_height) with the per-pixel gain values must be copied into the xform gain device.
+
+- Command line:
+
+`cat xform_gain_map > /dev/qt5023_xform_gain0`
+
+or
+
+- C program:
+
+```
+char gain_file[64] = "xform_gain_map";
+char gain_device[64] = "/dev/qt5023_xform_gain0";
+
+//open gain map file
+FILE* src_file = fopen(gain_file, "rb");
+
+// obtain file size:
+fseek (src_file , 0 , SEEK_END);
+lSize = ftell (src_file);
+rewind (src_file);
+
+// allocate memory to contain the whole file:
+buffer = (char*) malloc (sizeof(char)*lSize);
+
+// copy the file into the buffer:
+result = fread (buffer, 1, lSize, src_file);
+
+fclose(src_file);
+
+//open gain map device
+FILE* device_file = fopen(gain_device, "wb");
+
+//write to device
+result = fwrite(buffer, 1, lSize, device_file);
+
+fclose(device_file);
+free (buffer);
+```
+
+The xform gain offset and multiplier must be setup using the v4l2 controls (in [V4L Parameters Tab](GWT#v4l-parameters-tab)):
+- "Extra Gain for Gain Map" (offset, range: 0-255 = 0-1x)
+- "Xform Gain Scale" (multiplier, range 0-262140 = 0-16x). Note that the multiplier is applied to both the gain map and the gain offset.
+
+Now the xform gain map can be enabled by activating the checkbox v4l2 control called "Gain Map" (in [V4L Parameters Tab](GWT#v4l-parameters-tab)).
+
+Note that if the size of the gain map file and the size of the xform gain device (which is equal to the image size of the corresponding video device) don't match the gain map won't be accepted. Also note that in case down-scaling is used (through the distortion map) the size of the gain map needs to reflect the final size (size after up/downscaling).
+
+IMPORTANT: if both distortion and gain map are desired it is necessary to first apply the distortion map (Since the distortion map is applied first in the image pipeline), then take a picture with it active, and use this picture to calculate the necessary gain map.
+
+Also note that the video device should not be in STREAM_ON (there should be no pages with an [Image Viewer](GWT#image-viewer-area) open) during the copy (might work in some situations).
+
+Lastly note that the xform gain device is write-only, it is not possible to read-back. In case read back is desired a read-only device can be accessed: /dev/qt5023_xform_gain_readback0 
+
+##### Xform Gain Generator
+
+Tool for generating a xform gain map that "corrects" a given input image.
+
+It basically "inverts" the input image in order to generate the gain mapping that will result in uniform pixel intensity.
+
+In practice it takes care of a lot of details like finding the optimal scale and offset.
+
+It analyzes the input image measuring some metrics (min, max, avg, stddev, ratio) and tries to raise all pixel to the intensity of the max pixel. 
+
+`./xform-gain-generator [-o offset] [-s scale] ref_img out_file [result_img]`
+
+Remember to use white balanced images which are not over saturated. 
+
+###### TODO: Link to repo
+
+### Xform Distortion Map
+
+Pixel remapping function applied in the FPGA, after the image was read from the sensor, and before it is available to the application (applied before the [Gain map](GWT#xform-gain-map)).
+
+It was originally created in order to correct lens distortion (barrel and pincushion), therefore the name, but it can be used for any desired pixel remapping: rotation, perspective, stereo rectification, down-scaling etc.
+
+The way it works is that the resulting image is "built" by interpolating 4 neighboring pixels from the original image.
+
+Fx: pixel (x=5,y=10) of the resulting image is built using pixel (x=20.3,y=30.7) of the original image.
+
+Note however that there is a limit to how much the pixels can be moved (it is not possible to make a vertical flip unless the image is very small). The amount of buffered lines can be calculated by looking at the "Distortion Buffer Size" v4l2 control and the image width (in [V4L Parameters Tab](GWT#v4l-parameters-tab)).
+
+Fx: buffer size of 94208 and a image width of 1024 give of 92 lines of buffer. But since the first and last lines can't be used (they are being written into) we end up with 90 lines of buffer.
+
+Moreover there is also a constrain in how much the pixels can move in relation to the previous pixel: [x-4, x+3] and [y-4, y+3] (necessary for memory optimization).
+
+Fx: if pixel (x=5,y=10) of the resulting image was built using pixel (x=20.3,y=30.7) of the original image, the pixel (x=6,y=10) of the resulting image must come from the region ([x=20.3-4, x=20.3+3],[y=30.7-4, y=30.7+3]) of the original image (so we can't do completely random images).
+
+Note however that the first pixel of each line is an exception to this rule and can come from anywhere as long as it respects the amount of buffered lines.
+
+#### Down-scaling
+
+The xform dist also allows for down-scaling. This can be done by telling the xform to skip some lines (by marking setting both x and y to -1)
+
+##### TODO: example
+
+#### Usage
+
+A generated distortion map file (of size 2*32bit*img_width*img_height) containing each pixel coordinates must be copied into the xform dist device.
+
+- Command Line:
+
+`cat xform_dist_map > /dev/qt5023_xform_dist0`
+
+- C program:
+
+```
+char dist_file[64] = "xform_dist_map";
+char dist_device[64] = "/dev/qt5023_xform_dist0";
+
+//open gain map file
+FILE* src_file = fopen(dist_file, "rb");
+
+// obtain file size:
+fseek (src_file , 0 , SEEK_END);
+lSize = ftell (src_file);
+rewind (src_file);
+
+// allocate memory to contain the whole file:
+buffer = (char*) malloc (sizeof(char)*lSize);
+
+// copy the file into the buffer:
+result = fread (buffer, 1, lSize, src_file);
+
+fclose(src_file);
+
+//open gain map device
+FILE* device_file = fopen(dist_device, "wb");
+
+//write to device
+result = fwrite(buffer, 1, lSize, device_file);
+
+fclose(device_file);
+free (buffer);
+```
+
+Now the xform distortion map can be enabled by activating the checkbox v4l2 control called "Distortion Map" (in [V4L Parameters Tab](GWT#v4l-parameters-tab)).
+
+Note that if the size of the distortion map file and the size of the xform distortion device (which is equal to the image size of the corresponding video device) don't match the distortion map won't be accepted.
+
+Also note that in case down-scaling is used the size of the gain map needs to reflect the final size (size after up/downscaling).
+
+Also note that the video device should not be in STREAM_ON (there should be no pages with an [Image Viewer](GWT#image-viewer-area) open) during the copy (might work in some situations).
+
+Lastly note that the xform dist device is write-only, it is not possible to read-back. In case read back is desired a read-only device can be accessed: `/dev/qt5023_xform_dist_readback0`.
+
+##### Xform Distortion Map Generation
+
+Under Construction
+
+### Xform Colorspace
+
+Performs colorspace conversions: RGB->HSV/RGBH
+
+Transforms the colorspace from RGB to HSV or RGB+Hue.
+
+[Wikipedia link on the HSV colorspace](​https://en.wikipedia.org/wiki/HSL_and_HSV)
+
+Channel limits: H(0-179 = 0-359 degrees), S(0-255 = 0-100%), V(0-255 = 0-100%)
+
+Note that in the future there will be the option to have H from 0-255 or 0-179.
+
+The HSV colorspace is very useful for image processing.
+
+#### Usage
+
+This transformation is activated by choosing HSV as the [Pixel Format](GWT#pixel-formats)
 
 # Camera Interface Tabs/Pages
 
@@ -472,14 +655,49 @@ The functions which have their own dedicated tabs can also be modified from here
 This tab also provides a button "Stop Frame Grabber" which causes the camera interface to immediately (instead of having to wait for the 5 seconds timeout) release the video device (as long as no tab with an "image viewer" is open).
 See [IMPORTANT](gwt#important) under [Tabs/Pages](gwt#tabs/pages) of the [Interface Overview](gwt#interface-overview).
 
-## Utilities
+## Utilities Tab
 
-TODO
+Contains some help tools.
 
-### Focus Adjustment
+### Focus Adjustment Tab
 
-TODO
+Present as a sub-menu of "Utilities".
 
-### Lens calculator
+Can be used in order to aid manual focus adjustment.
 
-TODO
+It is made of an [Image Viewer](GWT#image-viewer-area) and a control area.
+
+The image viewer contains the camera image and an overlayed red rectangle.
+This rectangle defines a measuring area in the image.
+The size and position of the measuring area can be adjusted by using the "Box Controls" collapsible panel.
+
+This measuring area is used in order to calculate sharpness, which can be used to determine the focus level.
+The sharpness measurement is based on contrast, therefore it is important to use a proper target (one with "sharp" features, fx text).
+
+The measured sharpness is used to populate the table present in the control area as well a "moving" graph, which aids into knowing when maximum focus has been obtained (since the sharpness measurement is a relative one, dependent on the used target as well as the amount of light present).
+
+#### Example
+
+- Starting with an image which is out of focus
+ - Make sure to place an appropriate target inside the measuring box (fx text)
+
+![Focus Adjustment, out of focus](img/gwt/focus adjustment, out of focus.png)
+Focus Adjustment: out of focus
+
+- Now slowly start adjusting the focus manually on the lens while observing the graph in the control area
+ - Once the graph peaks and falls a bit again you know the maximum focus level
+ - Now move the focus ring slowly back until you reach the maximum focus value again
+
+- The camera is now in focus (for the used distance)
+
+![Focus Adjustment, in focus](img/gwt/focus adjustment, in focus.png)
+Focus Adjustment: in focus
+
+### Lens Calculator Tab
+
+Tool which can help calculate the camera physical setup (mounting height, field of view [FOV] and resolution [px/mm]) based on the used sensor and focal length.
+
+One of the 3 parameters (mounting height, field of view [FOV] and resolution [px/mm]) is fixed and the other 2 automatically calculated.
+
+![Lens Calculator](img/gwt/lens calculator.png)
+Lens Calculator: calculated the field of view (FOV) and resolution based on mounting height
