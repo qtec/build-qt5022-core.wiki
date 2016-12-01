@@ -19,7 +19,7 @@ For more information you can go [here](https://gstreamer.freedesktop.org/feature
 
 # Architecture Overview
 
-GStreamer is a library written in C and utilizes GObject and GLib extensively. It provides language bindings in multiple languages, including Python and C++. It has support for multiple platforms including Windows, Linux, Android, iOS and OSX.
+GStreamer is a library written in C which utilizes GObject and GLib extensively. It provides language bindings in multiple languages, including Python and C++. It has support for multiple platforms including Windows, Linux, Android, iOS and OSX.
 
 # Design overview
 GStreamer handles the processing of media with the concept of a media pipeline. A pipeline is made up of a series of elements that handle the creation, processing and presentation of different kinds of media data. Media can be of any form, be it audio, video, text or any other type of data. Because elements know what kind of data they can accept as input and what data they produce, communication between elements can be negotiated even dynamically during runtime, allowing for complex and dynamic pipelines. 
