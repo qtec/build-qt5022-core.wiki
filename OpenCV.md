@@ -52,14 +52,14 @@ img = wrapper.capture()
 
 Now you can apply any desired mage processing functions, for example thresholding (note that thresholding requires greyscale images as input):
 
-`ret,thresh1 = cv2.threshold(img,127,255,cv2.THRESH_BINARY)`
+`ret,thresh = cv2.threshold(img,127,255,cv2.THRESH_BINARY)`
 
 Note: remember to import the necessary packages if you have not done so already:
 `import cv2`
 
 Finally the result can be seen using `cv2.imshow()`:
 ```
-cv2.imshow('threshold', thresh1 )
+cv2.imshow('threshold', thresh )
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 ```
@@ -78,7 +78,7 @@ Start by either:
 
 using namespace cv;
 
-Mat src = imread("test_img.jpg", IMREAD_UNCHANGED );
+Mat img = imread("test_img.jpg", IMREAD_UNCHANGED );
 ```
 
 - Or reading an image from the [Video4Linux](Video4Linux) interface
@@ -86,8 +86,15 @@ Mat src = imread("test_img.jpg", IMREAD_UNCHANGED );
 
 Now you can apply any desired mage processing functions, for example thresholding (note that thresholding requires greyscale images as input):
 
-```threshold( src, dst, threshold_value, max_BINARY_value,threshold_type );`
+Note: remember to include the necessary headers if you have not done so already:
+```
 
+```
+Mat thres;
+threshold( img, thres, 127, 255, THRESH_BINARY );
+```
+
+Finally the result can be seen using `cv::imshow()`:
 ```
 namedWindow( window_name, WINDOW_AUTOSIZE );
 imshow( window_name, dst );
