@@ -58,7 +58,7 @@ Watch this video:
 1. Connect the power supply on the right (PWR) socket.
 1. The camera can be accessed on the IP 10.100.10.100
 
-### Backside connections
+## Backside connections
 
 1.  Backside and M12 connections
 ![Backside](img/back.png)
