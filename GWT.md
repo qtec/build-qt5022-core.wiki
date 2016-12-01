@@ -360,7 +360,9 @@ It analyzes the input image measuring some metrics (min, max, avg, stddev, ratio
 
 Remember to use white balanced images which are not over saturated. 
 
-###### TODO: Link to repo
+###### TODO: move to the open repo:
+
+http://git.qtec.com/?p=components/test-tools.git;a=blob;f=apps-v4l2/xform-gain-generator.c;h=347c2fe11e3c9e31444313dcb934ee4b1b615c65;hb=refs/heads/xform_gain
 
 ### Xform Distortion Map
 
@@ -386,7 +388,71 @@ Note however that the first pixel of each line is an exception to this rule and 
 
 The xform dist also allows for down-scaling. This can be done by telling the xform to skip some lines (by marking setting both x and y to -1)
 
-##### TODO: example
+##### Example
+
+```
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <linux/qtec/qtec_video.h>
+
+void use(char *name){
+	fprintf(stderr,"%s in_cols in_lines out_cols out_lines\n",name);
+	return;
+}
+
+
+int main(int argc ,char *argv[]){
+	unsigned int in_lines,in_cols,out_lines,out_cols;
+	int i,j,next_line,next_col;
+	struct qtec_distortion dist;
+
+	if (argc!=5){
+		use(argv[0]);
+		return -1;
+	}
+
+	in_cols = atoi(argv[1]);
+	in_lines = atoi(argv[2]);
+	out_cols = atoi(argv[3]);
+	out_lines = atoi(argv[4]);
+
+	if (out_lines>in_lines || out_cols>in_cols){
+		fprintf(stderr,"Xform cannot scale up images\n");
+		return -1;
+	}
+
+	if (out_cols % 4){
+		fprintf(stderr,"Xform needs output cols multiple of 4\n");
+		return -1;
+	}
+
+	next_line = 0;
+	for (i=0;i<in_lines;i++){
+		long aux = (1L * next_line * in_lines * 0x10000) / out_lines;
+		dist.line = aux>>16;
+		dist.line_res = aux&0xffff;
+		if (aux < i*0x10000 || next_line>=out_lines)
+			dist.line = -1;
+		else
+			next_line ++;
+
+		next_col = 0;
+		for(j=0;j<in_cols;j++){
+			long aux = (1L * next_col * in_cols * 0x10000) / out_cols;
+			dist.col = aux>>16;
+			dist.col_res = aux&0xffff;
+			if (aux < j*0x10000 || next_col>=out_cols)
+				dist.col = -1;
+			else
+				next_col ++;
+			fwrite(&dist,sizeof(dist),1,stdout);
+		}
+	}
+
+	return 0;
+}
+```
 
 #### Usage
 
@@ -440,11 +506,13 @@ Lastly note that the xform dist device is write-only, it is not possible to read
 
 ##### Xform Distortion Map Generation
 
-Under Construction
+Note: OpenCV has pixel remapping (and camera calibration) functions which can be used to generate xform distortion maps.
 
 ###### Distortion Map format
 
 2 x 32-bit (16.16) for x and y coordinates
+
+Note: when creating a xform dist map use the struct qtec_distortion 
 
 ### Xform Colorspace
 
