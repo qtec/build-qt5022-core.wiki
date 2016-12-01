@@ -96,7 +96,7 @@ class GstTimestamp(GstBase.BaseTransform):
                                            Gst.Caps.new_any()))
 
   def do_transform_ip(self, buffer):
-    print ("Transform_ip")
+    print("timestamp(buffer):%s" % (Gst.TIME_ARGS(buffer.pts)))
     return Gst.FlowReturn.OK
 
 def plugin_init(plugin):
@@ -116,5 +116,5 @@ init()
 To get the element to load you need to import the module in the application. Then changing `Gst.parse_launch` to 
 'videotestsrc ! timestamper ! ximagesink' should launch the same x window. You should see 'Transform_ip' messages on the console. 
 
-This is more obfuscated. 'do_transform_ip' is part of the [PyGI documentation][pgidoc], so there is no surprise here. Byt what about `__gstmetadata__` and `__gsttemplates__`? The Py GI overrides uses these variables to load the GstElement metadata and pad templates. Unfortunately there is no real documentation on these, only the [source code][overridessource]. `__gstmetadata__` expects 4 strings and is equivalent to the `gst_element_class_set_metadata` function in c. `__gsttemplates__` is a tuple containing all the GstPadTemplate definitions. 
+This is more obfuscated. 'do_transform_ip' is part of the [PyGI documentation][pgidoc], so there is no surprise here. But what about `__gstmetadata__` and `__gsttemplates__`? The Py GI overrides uses these variables to load the GstElement metadata and pad templates. Unfortunately there is no real documentation on these, only the [source code][overridessource]. `__gstmetadata__` expects 4 strings and is equivalent to the `gst_element_class_set_metadata` function in c. `__gsttemplates__` is a tuple containing all the GstPadTemplate definitions. Finally the, printing 
 
