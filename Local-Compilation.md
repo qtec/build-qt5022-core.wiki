@@ -50,4 +50,37 @@ Hello Camera!
 
 ## Using other libraries
 
-Before you can use a librar
+Before you can use a library we must install its development file, which contains the headers and the so files. E.g for opencv you need to install opencv-dev
+
+```
+apt-get install opencv-dev 
+```
+
+Now create the following hellocv.c
+
+```C
+#include "opencv2/core/fast_math.hpp"
+#include <opencv/highgui.h>
+
+int main(int argc, char *argv[])
+{
+	cvWaitKey(0);
+	return 0;
+}
+```
+
+and this Makefile:
+
+```make
+TARGETS = hellocv
+
+LDLIBS = -lopencv_highgui -lopencv_imgproc -lopencv_core
+
+all: ${TARGETS}
+
+clean:
+	${RM} ${TARGETS} core *.o
+
+```
+
+
