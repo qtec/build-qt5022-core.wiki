@@ -8,6 +8,7 @@ Reference link definition
 [gwtlink]: GWT
 [formatdoc]: https://www.linuxtv.org/downloads/v4l-dvb-apis-new/uapi/v4l/pixfmt.html
 [gstlink]: GStreamerS
+[v4lutilspage]:https://www.mankier.com/package/v4l-utils
 # Introduction
 
 Video4Linux, v4l in short, is an API and a set of drivers implementing it, for real time capture of video in Linux. There are multiple USB devices, webcam and TV tuners supporting this API, thus making it easier for software developers to add video support to their applications. Currently, the supported version of v4l is version 2, or v4l2. For additional information you can check the [official site][officialsite] as well as the [Linux Media Subsystem Documentation][apidoc]
@@ -149,3 +150,13 @@ At this point, the camera will start capturing. Now we need to read the captured
 
 # Conclusion <a name="conclusion"></a>
 In this tutorial we looked at how to perform some basic operations using the python interface for v4l2. specifically we looked at getting images, video and manipulating the device controls. For using the v4l2 interface in C check out the [GCC tutorial][gcclink]. If you wish to build a more advanced application using video or image capture we suggest looking at the [GStreamer tutorial][gstlink].
+
+# Useful tools
+
+When developing on a v4l2 device you may need to debug or test the capabilities of the v4l2 device you are working on. To help you can install the `v4l-utils` package. this contains a series of packages to aid development. A couple of useful tools are:
+
+qv4l2: A QT v4l2 control panel application that is targeted to be compliant to the v4l2 specification. useful for testing device functionality and output.
+
+v4l2-ctl: A tool for controlling v4l2 controls from the cmdline. Can help when you want to see what controls are available and to test if controls are working across the raw interface. 
+
+For more information on the package and tools you can go [here][v4lutilspage].
