@@ -41,4 +41,56 @@ CPP=x86_64-poky-linux-gcc -E  -m64 -march=btver1 -mtune=btver1 --sysroot=/opt/po
 LD=x86_64-poky-linux-ld   --sysroot=/opt/poky-qtec/2.1.1/sysroots/bobcat_64-poky-linux
 ```
 
+An standard Makefile will make use of this variables.
 
+* Lets create a hello wold example
+
+with your [favourite editor](http://www.vim.org/) Create a file with this content and name it hello.c
+```C
+#include <stdio.h>
+
+int main(int argc, char *argv[]){
+
+	fprintf(stdout, "Hello Camera!\n");
+
+	return 0;
+}
+```
+
+And create a Makefile with this content
+```make
+TARGETS = hello
+
+all: ${TARGETS}
+
+clean:
+	${RM} ${TARGETS} core *.o
+```
+
+now prepare the SDK environment:
+```
+source /opt/poky-qtec/2.1.1/environment-setup-bobcat_64-poky-linux 
+```
+and launch make
+
+```
+ricardo@neopili:/tmp$ make
+x86_64-poky-linux-gcc  -m64 -march=btver1 -mtune=btver1 --sysroot=/opt/poky-qtec/2.1.1/sysroots/bobcat_64-poky-linux  -O2 -pipe -g -feliminate-unused-debug-types -fdebug-prefix-map=/var/lib/jenkins/workspace/qt5022-fglrx-github/build/tmp/work/x86_64-nativesdk-pokysdk-linux/meta-environment-qt5022-fglrx/1.0-r8=/usr/src/debug/meta-environment-qt5022-fglrx/1.0-r8 -fdebug-prefix-map=/var/lib/jenkins/workspace/qt5022-fglrx-github/build/tmp/sysroots/x86_64-linux= -fdebug-prefix-map=/var/lib/jenkins/workspace/qt5022-fglrx-github/build/tmp/sysroots/x86_64-nativesdk-pokysdk-linux=   -Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed  hello.c   -o hello
+```
+
+as you can see, make has used the installed SDK (also know as toolchain) to compile hello
+
+If we try to execute the file on our computer, this will fail. The binary has been built for the camera, not for our computer.
+```
+ricardo@neopili:/tmp$ ./hello 
+bash: ./hello: No such file or directory
+```
+
+We need to copy the file to the camera via ssh and execute it ther
+```
+ricardo@neopili:/tmp$ scp hello root@10.100.10.100:
+hello                                                       100%   13KB   3.6MB/s   00:00 
+ricardo@neopili:/tmp$ ssh qtec@10.100.10.100
+qt5022-fglrx:~$ ./hello 
+Hello Camera!
+```
