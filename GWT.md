@@ -275,7 +275,12 @@ Camera back plate
 
 ## Xform
 
-TODO
+Qtec cameras also offer an interface which allow for having image transformation kernels implemented directly in the internal FPGA.
+This allows for very fast image manipulation. This interface is referred to as Xform.
+
+There are 3 types of image transformation currently available: pixel re-mapping, gain mapping and colorspace transformation.
+
+### Under Construction
 
 # Camera Interface Tabs/Pages
 
@@ -474,12 +479,12 @@ See [IMPORTANT](gwt#important) under [Tabs/Pages](gwt#tabs/pages) of the [Interf
 
 ## Utilities
 
-TODO
+### Under Construction
 
 ### Focus Adjustment
 
-TODO
+#### Under Construction
 
 ### Lens calculator
 
-TODO
+#### Under Construction
