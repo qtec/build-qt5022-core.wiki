@@ -10,7 +10,7 @@ In this tutorial we will develop a simple element for printing out the timestamp
 * A setup that can run GStreamer in python
 * Some basic knowledge of GStreamer, concepts and basic application/element concepts.
 * Make sure the GStreamer GObject Introspection overrides are installed:
-```
+```bash
 apt-get update
 apt-get install python3-gst-1.0
 ```
