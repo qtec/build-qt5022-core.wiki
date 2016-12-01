@@ -4,7 +4,7 @@ To start using your camera all you need is:
 
 * Qtechnology Camera with your preferred head
 * Bootable media (CFAST, USB stick...) with our Reference Distribution.
-* Power supply (**24VDC**)
+* Power supply (**24VDC min. 45W or 65W if using Discrete GPU**)
 * USB Mouse and Keyboard (for local use)
 * Mini Display Port to HDMI/DVI connector ... (must be an **active** converter, please contact us for a list of tested converters).
 * Ethernet cable (for remote use)
