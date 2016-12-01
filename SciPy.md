@@ -16,7 +16,7 @@ Scimage-image maintains a very comprehensive set of tutorials that you can run o
 
 To install them on your camera do the following:
 
-* Install git into your camera
+* Install git on your camera
 ```bash
 root@qt5022-fglrx:/home/qtec# apt-get install git 
 Reading package lists... Done
