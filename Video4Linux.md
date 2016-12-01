@@ -157,6 +157,8 @@ When developing on a v4l2 device you may need to debug or test the capabilities 
 
 qv4l2: A QT v4l2 control panel application that is targeted to be compliant to the v4l2 specification. useful for testing device functionality and output.
 
+![qv4l2 example](img/qv4l2.png)
+
 v4l2-ctl: A tool for controlling v4l2 controls from the cmdline. Can help when you want to see what controls are available and to test if controls are working across the raw interface. 
 
 For more information on the package and tools you can go [here][v4lutilspage].
