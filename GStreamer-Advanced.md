@@ -5,4 +5,59 @@
 
 Before going into this tutorial we would suggest to at least take a look at the official documentation and try using the basic tools described in the [GStreamer introduction][gstlink]. Also, before developing make sure that there is nothing already out there that can do what you need! there are many elements and it may be that you overlooked an element that does what you need. You can always ask questions on the [mailing list][malinglistslink] or on irc.
 
-In this tutorial we will develop a simple element for printing out the timestamps of buffers using python for fast development.
+In this tutorial we will develop a simple element for printing out the timestamps of buffers using python for fast development. You will require:
+* A setup that can run GStreamer in python
+* Some basic knowledge of GStreamer, concepts and basic application/element concepts.
+
+# Step 1: Application code
+
+Before starting with developing an element we will need an application pipeline to run it in:
+
+```Python
+import sys
+import gi
+
+gi.require_version('Gst', '1.0')
+gi.require_version('GstBase', '1.0')
+
+from gi.repository import GObject, Gst
+
+Gst.init(sys.argv)
+GObject.threads_init()
+Gst.segtrap_set_enabled(False)
+
+def connect(bus, name):
+    def _connect(f):
+        bus.connect(name, f)
+        return f
+    return _connect
+
+def main():
+  pipeline = Gst.parse_launch('videotestsrc ! ximagesink')
+
+  bus = pipeline.get_bus()
+  bus.add_signal_watch()
+
+  @connect(bus, "message::error")
+  def on_error(bus, message):
+      pipeline.set_state(Gst.State.NULL)
+      exit(message.parse_error())
+
+  @connect(bus, "message::eos")
+  def on_eos(bus, message):
+      pipeline.set_state(Gst.State.NULL)
+      exit(0)
+
+  pipeline.set_state(Gst.State.PLAYING)
+  loop = GObject.MainLoop()
+  try:
+      loop.run()
+  except(KeyboardInterrupt):
+      pass
+
+  pipeline.set_state(Gst.State.NULL)
+
+
+if __name__ == '__main__':
+  main()
+```
