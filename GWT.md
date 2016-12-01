@@ -481,7 +481,7 @@ See [IMPORTANT](gwt#important) under [Tabs/Pages](gwt#tabs/pages) of the [Interf
 
 Contains some help tools.
 
-### Focus Adjustment
+### Focus Adjustment Tab
 
 Present as a sub-menu of "Utilities".
 
@@ -515,7 +515,7 @@ Focus Adjustment: out of focus
 ![Focus Adjustment, in focus](img/gwt/focus adjustment, in focus.png)
 Focus Adjustment: in focus
 
-### Lens calculator
+### Lens Calculator Tab
 
 Tool which can help calculate the camera physical setup (mounting height, field of view [FOV] and resolution [px/mm]) based on the used sensor and focal length.
 
