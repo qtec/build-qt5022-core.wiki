@@ -163,4 +163,4 @@ v4l2-ctl: A tool for controlling v4l2 controls from the cmdline. Can help when y
 
 For more information on the package and tools you can go [here][v4lutilspage].
 
-As a final note, remember that the QTec camera device driver is exposed under /dev with the name qt5023_video{number}. So you should always target this for your video applications.
+As a final note, remember that the QTec camera device driver is exposed under /dev/qt5023_video{number}. So you should always target this for your video applications.
