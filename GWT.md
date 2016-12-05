@@ -264,13 +264,15 @@ The flash settings can be easily adjusted in the "Trigger and Flash sub-panel" i
 
 ### Electrical connections
 
+See [Camera backside connections](Setup#backside-connections) under [Setup](Setup)
+
 The input trigger and output flash signals are available in both the IO and PWR connectors located in the back of the camera.
 The input trigger is pin XXX and the output flash is pin XXX.
 
 In order to synchronize 2 cameras together connect the output flash signal of the master camera to the input trigger signal of the slave camera.
 Remember to add a pull-up resistor (between the +24V and the flash) in order to guarantee that the signal will be a stable +24V unless the master camera drives it low (when generating a frame). Otherwise the signal will be sensitive to noise.
 
-![Camera back plate](img/gwt/camera back.JPG)
+![Backside](img/back.png)
 Camera back plate
 
 ## Xform
