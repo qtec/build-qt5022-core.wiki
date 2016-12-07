@@ -186,4 +186,37 @@ Do you want to continue? [Y/n]
 Removing opencv (3.1+git0+92387b1ef8-r0.123) ...
 ```
 
+## Set Static IP
 
+If you require to use a Static IP (if you are under a Corporate Network or there is no DHCP server on your network) you can set an static IP on your camera.
+
+For that edit the file _/etc/network/interfaces_ and set an static IP for eth0:
+
+```
+# /etc/network/interfaces -- configuration file for ifup(8), ifdown(8)
+
+# The loopback interface
+auto lo
+iface lo inet loopback
+
+# Wired interfaces
+auto eth0
+iface eth0 inet static
+	address 192.168.2.243
+	netmask 255.255.255.0
+	gateway 192.168.2.1
+
+auto eth1
+iface eth1 inet static
+	address 10.100.10.100
+	netmask 255.255.255.0
+
+```
+
+You also need to set your DNS on the file _/etc/resolv.conf_
+
+```
+domain qtec.com
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+```
