@@ -104,8 +104,8 @@ Check out this Makefile for an OpenCV app:
 ```make
 TARGETS = cv
 
-CFLAGS += $(pkg-config --cflags opencv)
-LDLIBS += $(pkg-config --libs opencv)
+CFLAGS += $(shell pkg-config --cflags opencv)
+LDLIBS += $(shell pkg-config --libs opencv)
 
 all: ${TARGETS}
 
